@@ -34,11 +34,6 @@
     showToast(next === 'dark' ? 'Evening Ledger theme enabled' : 'Daylight Paper theme enabled');
   });
 
-  /* ---------- Print CV ---------- */
-  document.getElementById('print-cv')?.addEventListener('click', () => {
-    window.print();
-  });
-
   /* ---------- Mobile Menu ---------- */
   const menuBtn = document.getElementById('menu-toggle');
   const navLinks = document.getElementById('nav-links');
@@ -80,7 +75,10 @@
         if (!entry.isIntersecting) return;
         const id = entry.target.getAttribute('id');
         navAnchors.forEach((a) => {
-          a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+          const href = a.getAttribute('href') || '';
+          if (href.startsWith('#')) {
+            a.classList.toggle('active', href === `#${id}`);
+          }
         });
       });
     },
@@ -107,25 +105,6 @@
         card.classList.toggle('hidden', !matches);
       });
     });
-  });
-
-  /* ---------- Participation Live Search ---------- */
-  const searchInput = document.getElementById('participation-search');
-  const activityCards = document.querySelectorAll('.activity-card');
-  const emptyState = document.getElementById('participation-empty');
-
-  searchInput?.addEventListener('input', (e) => {
-    const query = e.target.value.trim().toLowerCase();
-    let visibleCount = 0;
-
-    activityCards.forEach((card) => {
-      const text = card.textContent.toLowerCase();
-      const match = !query || text.includes(query);
-      card.classList.toggle('hidden', !match);
-      if (match) visibleCount += 1;
-    });
-
-    emptyState?.classList.toggle('hidden', visibleCount > 0);
   });
 
   /* ---------- Copy Contact Details ---------- */

@@ -815,27 +815,6 @@ img {
 
 /* ---------- Participation ---------- */
 
-.participation-controls {
-  margin-bottom: 22px;
-}
-
-.search-input {
-  width: min(440px, 100%);
-  padding: 11px 16px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 0.94rem;
-  transition: border-color var(--transition);
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--gold);
-}
-
 .participation-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -881,10 +860,72 @@ img {
   color: var(--ink-muted);
 }
 
-.empty-state {
-  margin-top: 18px;
-  font-style: italic;
+/* ---------- Projects Page ---------- */
+
+.page-banner {
+  padding: 52px 0 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-tinted);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+
+.project-card.featured {
+  border-top: 3px solid var(--gold);
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.project-card h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  line-height: 1.2;
+}
+
+.project-card p {
+  margin: 0;
+  font-size: 0.94rem;
   color: var(--ink-muted);
+  flex: 1;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.back-row {
+  margin-top: 36px;
 }
 
 /* ---------- Skills, Tools, Languages ---------- */
@@ -1241,6 +1282,7 @@ img {
 @media (max-width: 640px) {
   .honors-grid,
   .participation-grid,
+  .projects-grid,
   .skills-layout {
     grid-template-columns: 1fr;
   }
@@ -1253,10 +1295,6 @@ img {
   .timeline-year {
     padding-top: 0;
   }
-
-  .print-btn span {
-    display: none;
-  }
 }
 
 /* ---------- Print Stylesheet ---------- */
@@ -1264,7 +1302,6 @@ img {
 @media print {
   .site-header,
   .filter-bar,
-  .participation-controls,
   .contact-form,
   .copy-btn,
   .toast,
