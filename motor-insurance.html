@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepal Motor Insurance Calculator &amp; Directive 2073 Compliance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    @media print {
+      body { background-color: #ffffff !important; color: #000000 !important; font-size: 10pt !important; }
+      .no-print { display: none !important; }
+      .shadow-sm, .shadow, .shadow-md { box-shadow: none !important; }
+      header { background-color: #0f172a !important; color: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+  <header class="bg-[#0f172a] text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+            <span>Nepal Insurance Authority (NIA) Tariff</span>
+            <span class="text-slate-500">&bull;</span>
+            <span>Directive 2073 (Amended)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Nepal Motor Insurance Premium Calculator &amp; Audit Tool
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Motor Insurance Tariff Directive, 2073 as amended by NIA circulars (2.5% Direct Discount Annex 21, Sch. 7&ndash;20, Pool &amp; VAT 13%)
+          </p>
+        </div>
+
+        <nav class="no-print flex bg-slate-800/80 p-1 rounded-xl border border-slate-700 self-start md:self-center">
+          <button id="tab-btn-calc" onclick="switchTab('calc')"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer">
+            Motor Premium Calculator
+          </button>
+          <button id="tab-btn-tariff" onclick="switchTab('tariff')"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white cursor-pointer">
+            Tariff Tables &amp; Checks (C1&ndash;C21)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: MOTOR PREMIUM CALCULATOR & SCHEDULE                   -->
+    <!-- ============================================================ -->
+    <div id="view-calc" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Inputs -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Policy, Vehicle &amp; Cover Details</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Directive rates and circular version are chosen automatically by risk start date.</p>
+            </div>
+            <button type="button" onclick="loadSamplePolicy()" class="no-print px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition self-start cursor-pointer">
+              Load Sample (45 CD 010)
+            </button>
+          </div>
+
+          <!-- Policy / Vehicle Label & Class -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Policy / Vehicle Label</label>
+              <input type="text" id="m-label" placeholder="e.g., 45 CD 010 / Private Car"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Vehicle Class</label>
+              <select id="m-class" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <option value="Private Car/Jeep/Van" selected>Private Car / Jeep / Van</option>
+                <option value="Motorcycle">Motorcycle</option>
+                <option value="Electric Private Vehicle">Electric Private Vehicle</option>
+                <option value="Goods Carrier">Goods Carrier</option>
+                <option value="Tanker (Flammable)">Tanker (Flammable)</option>
+                <option value="Passenger Commercial (Bus/Minibus)">Passenger Commercial (Bus / Minibus)</option>
+                <option value="Taxi">Taxi</option>
+                <option value="Tempo/E-Rickshaw">Tempo / E-Rickshaw</option>
+                <option value="Trailer/Trolley">Trailer / Trolley</option>
+                <option value="Agriculture/Forestry Vehicle">Agriculture / Forestry Vehicle</option>
+                <option value="Tractor/Power Tiller">Tractor / Power Tiller</option>
+                <option value="Construction Equipment">Construction Equipment</option>
+                <option value="Construction Equipment (capacity not disclosed)">Construction Equipment (Capacity Not Disclosed)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ownership, Capacity, Cover Type -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Ownership</label>
+              <select id="m-ownership" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <option value="Non-Govt" selected>Non-Govt</option>
+                <option value="Govt">Govt</option>
+              </select>
+            </div>
+            <div>
+              <label id="m-capacity-label" class="block text-xs font-semibold text-slate-600 uppercase mb-1">Capacity (cc)</label>
+              <input type="number" id="m-capacity" value="2362" min="0" step="1"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Cover Type</label>
+              <select id="m-cover" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <option value="Comprehensive" selected>Comprehensive</option>
+                <option value="Third Party Only">Third Party Only</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Declared Value & Business Source -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Declared Value / Sum Insured (Rs)</label>
+              <input type="number" id="m-value" value="16200000" min="0" step="10000"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Business Source</label>
+              <select id="m-source" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <option value="Direct" selected>Direct (Applies Direct Discount on OD)</option>
+                <option value="Agent">Agent (No Direct Discount; Max 10% Comm.)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dates -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Vehicle Reg. Date (AD)</label>
+              <input type="date" id="m-reg-date" value="2019-11-21"
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Risk Start Date (AD)</label>
+              <input type="date" id="m-start-date" value="2026-09-21"
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Risk End Date (AD)</label>
+              <input type="date" id="m-end-date" value="2027-09-20"
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+          </div>
+
+          <!-- Discounts & Claims -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+            <div class="text-xs font-bold uppercase text-slate-700">Discounts, NCD &amp; Excess</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Claim-Free Years</label>
+                <select id="m-ncd-years" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                  <option value="0">0 Years (0%)</option>
+                  <option value="1">1 Year</option>
+                  <option value="2">2 Years</option>
+                  <option value="3">3 Years</option>
+                  <option value="4">4 Years</option>
+                  <option value="5" selected>5+ Years</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Claim in Expiring Year?</label>
+                <select id="m-claim-exp" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                  <option value="N" selected>No Claim</option>
+                  <option value="Withdrawn">Claim Withdrawn (Evidenced)</option>
+                  <option value="Y">Yes (Removes NCD)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Voluntary Excess (Rs)</label>
+                <select id="m-ve" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                  <option value="0" selected>Rs 0 (0%)</option>
+                  <option value="1000">Rs 1,000 (10%)</option>
+                  <option value="2000">Rs 2,000 (15%)</option>
+                  <option value="5000">Rs 5,000 (20%)</option>
+                  <option value="10000">Rs 10,000 (25%)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Special Adjustments -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs text-slate-700">
+              <label id="wrap-private-use" class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="m-private-use" class="rounded border-slate-300">
+                <span>Private / Office / School Use (<strong>&minus;25%</strong> Commercial OD)</span>
+              </label>
+              <label id="wrap-private-hire" class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="m-private-hire" class="rounded border-slate-300">
+                <span>Private Car on Private Hire (<strong>+10%</strong> OD)</span>
+              </label>
+              <label class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="m-learner" class="rounded border-slate-300">
+                <span>Learner Vehicle (<strong>+25%</strong> OD)</span>
+              </label>
+              <label id="wrap-disabled" class="flex items-center gap-2 p-2 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="m-disabled" class="rounded border-slate-300">
+                <span>Disabled-Friendly 3-Wheel MC (<strong>&minus;25%</strong> OD)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- PA & Add-on Covers -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+            <div class="text-xs font-bold uppercase text-slate-700">Personal Accident (PA) &amp; Pool Covers</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Drivers with PA</label>
+                <input type="number" id="m-pa-driver" value="1" min="0" max="10"
+                  class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Staff / Helper PA</label>
+                <input type="number" id="m-pa-staff" value="0" min="0" max="20"
+                  class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Passenger Seats PA</label>
+                <input type="number" id="m-pa-passenger" value="6" min="0" max="100"
+                  class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3 text-xs text-slate-700">
+              <label class="flex items-center gap-2 px-3 py-2 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="m-riot-pool" checked class="rounded border-slate-300">
+                <span>Riot / Strike Pool (0.10%)</span>
+              </label>
+              <label class="flex items-center gap-2 px-3 py-2 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="m-terror-pool" checked class="rounded border-slate-300">
+                <span>Terrorism Pool</span>
+              </label>
+              <label class="flex items-center gap-2 px-3 py-2 bg-white border border-slate-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="m-recovery" checked class="rounded border-slate-300">
+                <span>Recovery-to-Road Cover</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Optional Insurer Comparison & Add Next Item -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end pt-2 border-t border-slate-100">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Insurer Charged Total (Optional, Rs)</label>
+              <input type="number" id="m-charged" placeholder="Leave blank or enter invoice total" min="0" step="0.01"
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+
+            <div class="no-print flex items-center justify-end gap-2">
+              <button type="button" id="btn-cancel-edit" onclick="cancelEditPolicy()"
+                class="hidden px-3.5 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+                Cancel Edit
+              </button>
+              <button type="button" id="btn-add-next-item" onclick="saveCurrentPolicy()"
+                class="px-5 py-2.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                <span>+ Add Next Item</span>
+              </button>
+            </div>
+          </div>
+          <p id="calc-edit-hint" class="no-print text-xs text-slate-400">Click <strong>+ Add Next Item</strong> to save this policy into the schedule below and calculate combined totals.</p>
+        </div>
+
+        <!-- Right Column: Live Calculation Results -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Primary Grand Total Card -->
+          <div class="bg-[#0f172a] text-white rounded-xl shadow-md p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3 gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Expected Grand Total</span>
+              <span id="r-version-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                Rate Version 2 (2.5% Direct)
+              </span>
+            </div>
+
+            <div>
+              <div class="text-3xl font-extrabold tracking-tight" id="r-grand-total">NPR 0.00</div>
+              <p class="text-xs text-slate-400 mt-1" id="r-band-info">Tariff Band &bull; Period &bull; Vehicle Age</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1 text-xs">
+              <div class="bg-slate-800/80 rounded-lg p-2.5 border border-slate-700">
+                <div class="text-slate-400">Net Premium</div>
+                <div id="r-net" class="font-bold text-white mt-0.5">NPR 0.00</div>
+              </div>
+              <div class="bg-slate-800/80 rounded-lg p-2.5 border border-slate-700">
+                <div class="text-slate-400">Stamp Duty</div>
+                <div id="r-stamp" class="font-bold text-white mt-0.5">NPR 20.00</div>
+              </div>
+              <div class="bg-slate-800/80 rounded-lg p-2.5 border border-slate-700">
+                <div class="text-slate-400">VAT (13%)</div>
+                <div id="r-vat" class="font-bold text-emerald-300 mt-0.5">NPR 0.00</div>
+              </div>
+            </div>
+
+            <div id="r-diff-box" class="hidden bg-slate-800/80 rounded-lg p-3 border border-slate-700 flex items-center justify-between text-xs">
+              <span class="text-slate-300">Charged &minus; Expected Difference</span>
+              <strong id="r-diff-val" class="text-sm font-bold">NPR 0.00</strong>
+            </div>
+          </div>
+
+          <!-- 4 Component Cards -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase">OD Premium</div>
+              <div id="r-od" class="text-lg font-extrabold text-slate-900 mt-1">NPR 0.00</div>
+              <div id="r-od-sub" class="text-[11px] text-slate-400 mt-0.5">Slab + Adj &minus; Discounts</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase">TP Premium</div>
+              <div id="r-tp" class="text-lg font-extrabold text-slate-900 mt-1">NPR 0.00</div>
+              <div id="r-tp-sub" class="text-[11px] text-slate-400 mt-0.5">Tariff Band &minus; NCD</div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-emerald-700 uppercase">PA Premium</div>
+              <div id="r-pa" class="text-lg font-extrabold text-emerald-900 mt-1">NPR 0.00</div>
+              <div id="r-pa-sub" class="text-[11px] text-emerald-700/80 mt-0.5">No discount on PA</div>
+            </div>
+            <div class="bg-blue-50 rounded-xl border border-blue-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-blue-700 uppercase">Pool Premium</div>
+              <div id="r-pool" class="text-lg font-extrabold text-blue-900 mt-1">NPR 0.00</div>
+              <div id="r-pool-sub" class="text-[11px] text-blue-700/80 mt-0.5">Riot + Terror + PA Pool</div>
+            </div>
+          </div>
+
+          <!-- Line-by-Line Calculation Steps -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-800">Directive Step-by-Step Working</span>
+              <span id="r-excess-pill" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Excess: Rs 2,000</span>
+            </div>
+            <div id="r-steps" class="text-xs space-y-1.5 text-slate-600">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Motor Policies Schedule & Row Total -->
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">Saved Motor Policies Schedule</h2>
+              <span id="m-items-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">0 items</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">All added policies and combined portfolio row totals.</p>
+          </div>
+
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportMotorCSV()"
+              class="px-3 py-1.5 text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg transition cursor-pointer">
+              Export Schedule CSV
+            </button>
+            <button type="button" onclick="window.print()"
+              class="px-3 py-1.5 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition cursor-pointer">
+              Print / Save PDF
+            </button>
+            <button type="button" onclick="clearAllPolicies()"
+              class="px-3 py-1.5 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg transition cursor-pointer">
+              Clear Schedule
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100/80 text-slate-600 uppercase border-b border-slate-200">
+                <th class="px-3 py-3 font-bold">#</th>
+                <th class="px-3 py-3 font-bold">Policy / Vehicle</th>
+                <th class="px-3 py-3 font-bold">Class &amp; Cover</th>
+                <th class="px-3 py-3 font-bold text-right">Declared Value</th>
+                <th class="px-3 py-3 font-bold text-right">OD</th>
+                <th class="px-3 py-3 font-bold text-right">TP</th>
+                <th class="px-3 py-3 font-bold text-right">PA</th>
+                <th class="px-3 py-3 font-bold text-right">Pool</th>
+                <th class="px-3 py-3 font-bold text-right">Net Prem.</th>
+                <th class="px-3 py-3 font-bold text-right">Stamp</th>
+                <th class="px-3 py-3 font-bold text-right">VAT 13%</th>
+                <th class="px-3 py-3 font-bold text-right">Grand Total</th>
+                <th class="no-print px-3 py-3 font-bold text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="m-schedule-body" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="13" class="px-4 py-8 text-center text-slate-400">
+                  No policies added yet. Fill in the calculator above and click <strong>+ Add Next Item</strong> to add your first policy.
+                </td>
+              </tr>
+            </tbody>
+            <tfoot id="m-schedule-foot" class="hidden bg-[#0f172a] text-white font-bold border-t-2 border-slate-300">
+              <tr>
+                <td class="px-3 py-3.5" colspan="3">ROW TOTAL (<span id="tot-m-count">0</span> Items)</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-m-val">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-m-od">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-m-tp">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-m-pa">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-m-pool">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono text-emerald-300" id="tot-m-net">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-m-stamp">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono text-sky-300" id="tot-m-vat">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono text-white" id="tot-m-grand">NPR 0.00</td>
+                <td class="no-print px-3 py-3.5"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: DIRECTIVE 2073 TARIFF TABLES & AUDIT CHECKS           -->
+    <!-- ============================================================ -->
+    <div id="view-tariff" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Circular Rate Versions -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Circular Rate Versions (Applied by Risk Start Date)</h2>
+          <div class="overflow-x-auto text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 uppercase border-b">
+                  <th class="p-2">Version</th>
+                  <th class="p-2">Effective From</th>
+                  <th class="p-2">Direct Disc.</th>
+                  <th class="p-2">PA (Non-Govt/Govt)</th>
+                  <th class="p-2">Legal Basis</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="p-2 font-bold">v1</td>
+                  <td class="p-2 font-mono">2016-07-16</td>
+                  <td class="p-2 font-mono">10.0%</td>
+                  <td class="p-2 font-mono">Rs 700 / 600</td>
+                  <td class="p-2 text-slate-600">Motor Tariff Directive 2073 (Base)</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold">v2</td>
+                  <td class="p-2 font-mono">2025-07-17</td>
+                  <td class="p-2 font-mono font-bold text-emerald-700">2.5%</td>
+                  <td class="p-2 font-mono">Rs 700 / 600</td>
+                  <td class="p-2 text-slate-600">Amended Directive Annex 21 (2.5% Direct Discount)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- NCD & VE Reference -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <h2 class="text-base font-bold text-slate-900">No-Claim Discount (Sch. 20) &amp; Voluntary Excess (Sch. 19)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 uppercase border-b">
+                  <th class="p-2">Years</th>
+                  <th class="p-2">Private</th>
+                  <th class="p-2">Comm.</th>
+                  <th class="p-2">MC</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="p-1.5">0</td><td class="p-1.5">0%</td><td class="p-1.5">0%</td><td class="p-1.5">0%</td></tr>
+                <tr><td class="p-1.5">1</td><td class="p-1.5">20%</td><td class="p-1.5">15%</td><td class="p-1.5">15%</td></tr>
+                <tr><td class="p-1.5">2</td><td class="p-1.5">30%</td><td class="p-1.5">25%</td><td class="p-1.5">25%</td></tr>
+                <tr><td class="p-1.5">3</td><td class="p-1.5">40%</td><td class="p-1.5">30%</td><td class="p-1.5">35%</td></tr>
+                <tr><td class="p-1.5">4</td><td class="p-1.5">45%</td><td class="p-1.5">30%</td><td class="p-1.5">35%</td></tr>
+                <tr><td class="p-1.5">5+</td><td class="p-1.5">50%</td><td class="p-1.5">30%</td><td class="p-1.5">35%</td></tr>
+              </tbody>
+            </table>
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 uppercase border-b">
+                  <th class="p-2">Group</th>
+                  <th class="p-2">Vol. Excess</th>
+                  <th class="p-2">OD Disc.</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 font-mono">
+                <tr><td class="p-1.5">Motorcycle</td><td class="p-1.5">Rs 500</td><td class="p-1.5">10%</td></tr>
+                <tr><td class="p-1.5">Motorcycle</td><td class="p-1.5">Rs 1,000</td><td class="p-1.5">15%</td></tr>
+                <tr><td class="p-1.5">Motorcycle</td><td class="p-1.5">Rs 2,000</td><td class="p-1.5">20%</td></tr>
+                <tr><td class="p-1.5">Other</td><td class="p-1.5">Rs 1,000</td><td class="p-1.5">10%</td></tr>
+                <tr><td class="p-1.5">Other</td><td class="p-1.5">Rs 2,000</td><td class="p-1.5">15%</td></tr>
+                <tr><td class="p-1.5">Other</td><td class="p-1.5">Rs 5,000</td><td class="p-1.5">20%</td></tr>
+                <tr><td class="p-1.5">Other</td><td class="p-1.5">Rs 10,000</td><td class="p-1.5">25%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Full Motor OD & TP Rate Table -->
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Motor Own-Damage (OD) &amp; Third-Party (TP) Tariff Rates (Sch. 7&ndash;17)</h2>
+        <div class="overflow-x-auto text-xs">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 uppercase border-b">
+                <th class="p-2">Vehicle Class</th>
+                <th class="p-2">Ownership</th>
+                <th class="p-2">Capacity Band</th>
+                <th class="p-2 text-right">1st Slab OD</th>
+                <th class="p-2 text-right">Balance OD</th>
+                <th class="p-2 text-right">Fixed Adj.</th>
+                <th class="p-2 text-right">TP (Rs)</th>
+                <th class="p-2 text-right">Age 5&ndash;10 / &gt;10</th>
+              </tr>
+            </thead>
+            <tbody id="tariff-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Motor Policy Audit Checks C1-C21 -->
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3">
+        <h2 class="text-base font-bold text-slate-900">Motor Policy Compliance Checks (C1&ndash;C21)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs" id="checks-ref-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="no-print bg-white border-t border-slate-200 mt-12 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <span>Nepal Motor Insurance Tariff Directive 2073 Calculator &mdash; Standalone Edition</span>
+      <span>Saved schedule persisted locally in browser (localStorage)</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    Action completed
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'nepal_motor_tariff_calc_v1';
+
+    // Table A: Complete Motor Tariff Rates (Directive 2073)
+    const TARIFF_ROWS = [
+      { cls: 'Motorcycle', own: 'Non-Govt', band: 'Below 150 cc', minCap: 0, od1: 0.015, od2: 0.015, slab: 0, adj: 0, perTon: 0, tp: 1500, age1: 0.15, age2: 0.25 },
+      { cls: 'Motorcycle', own: 'Non-Govt', band: '150–250 cc', minCap: 150, od1: 0.015, od2: 0.015, slab: 0, adj: 0, perTon: 0, tp: 1700, age1: 0.15, age2: 0.25 },
+      { cls: 'Motorcycle', own: 'Non-Govt', band: 'Above 250 cc', minCap: 251, od1: 0.015, od2: 0.015, slab: 0, adj: 0, perTon: 0, tp: 1900, age1: 0.15, age2: 0.25 },
+      { cls: 'Motorcycle', own: 'Govt', band: 'Up to 150 cc', minCap: 0, od1: 0.01, od2: 0.01, slab: 0, adj: 0, perTon: 0, tp: 1250, age1: 0.15, age2: 0.25 },
+      { cls: 'Motorcycle', own: 'Govt', band: 'Above 150 cc', minCap: 151, od1: 0.01, od2: 0.01, slab: 0, adj: 0, perTon: 0, tp: 1500, age1: 0.15, age2: 0.25 },
+
+      { cls: 'Private Car/Jeep/Van', own: 'Non-Govt', band: 'Below 1,000 cc', minCap: 0, od1: 0.0084, od2: 0.0112, slab: 2000000, adj: -3000, perTon: 0, tp: 3000, age1: 0, age2: 0.10 },
+      { cls: 'Private Car/Jeep/Van', own: 'Non-Govt', band: '1,000–1,600 cc', minCap: 1000, od1: 0.0087, od2: 0.0112, slab: 2000000, adj: -4000, perTon: 0, tp: 4000, age1: 0, age2: 0.10 },
+      { cls: 'Private Car/Jeep/Van', own: 'Non-Govt', band: 'Above 1,600 cc', minCap: 1601, od1: 0.009, od2: 0.0112, slab: 2000000, adj: -6000, perTon: 0, tp: 6000, age1: 0, age2: 0.10 },
+      { cls: 'Private Car/Jeep/Van', own: 'Govt', band: 'Below 1,000 cc', minCap: 0, od1: 0.0044, od2: 0.0062, slab: 2000000, adj: -1000, perTon: 0, tp: 1000, age1: 0, age2: 0.10 },
+      { cls: 'Private Car/Jeep/Van', own: 'Govt', band: '1,000–1,600 cc', minCap: 1000, od1: 0.0048, od2: 0.0062, slab: 2000000, adj: -1500, perTon: 0, tp: 1500, age1: 0, age2: 0.10 },
+      { cls: 'Private Car/Jeep/Van', own: 'Govt', band: 'Above 1,600 cc', minCap: 1601, od1: 0.0051, od2: 0.0062, slab: 2000000, adj: -2750, perTon: 0, tp: 2750, age1: 0, age2: 0.10 },
+
+      { cls: 'Electric Private Vehicle', own: 'Non-Govt', band: 'Up to 20 kW', minCap: 0, od1: 0.0063, od2: 0.0084, slab: 2000000, adj: -3000, perTon: 0, tp: 3000, age1: 0, age2: 0.10 },
+      { cls: 'Electric Private Vehicle', own: 'Non-Govt', band: 'Above 20 kW', minCap: 20.01, od1: 0.0065, od2: 0.0084, slab: 2000000, adj: -4000, perTon: 0, tp: 4000, age1: 0, age2: 0.10 },
+      { cls: 'Electric Private Vehicle', own: 'Govt', band: 'Up to 20 kW', minCap: 0, od1: 0.0063, od2: 0.0084, slab: 2000000, adj: -3000, perTon: 0, tp: 3000, age1: 0, age2: 0.10 },
+      { cls: 'Electric Private Vehicle', own: 'Govt', band: 'Above 20 kW', minCap: 20.01, od1: 0.0065, od2: 0.0084, slab: 2000000, adj: -4000, perTon: 0, tp: 4000, age1: 0, age2: 0.10 },
+
+      { cls: 'Goods Carrier', own: 'Non-Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -1500, perTon: 0, tp: 6500, age1: 0.10, age2: 0.20 },
+      { cls: 'Goods Carrier', own: 'Non-Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0125, od2: 0.0125, slab: 0, adj: -3000, perTon: 500, tp: 10000, age1: 0.10, age2: 0.20 },
+      { cls: 'Goods Carrier', own: 'Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0075, od2: 0.0075, slab: 0, adj: -1500, perTon: 0, tp: 5500, age1: 0.10, age2: 0.20 },
+      { cls: 'Goods Carrier', own: 'Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0075, od2: 0.0075, slab: 0, adj: -3000, perTon: 500, tp: 8500, age1: 0.10, age2: 0.20 },
+
+      { cls: 'Tanker (Flammable)', own: 'Non-Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -3000, perTon: 0, tp: 6750, age1: 0.10, age2: 0.20 },
+      { cls: 'Tanker (Flammable)', own: 'Non-Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0125, od2: 0.0125, slab: 0, adj: -2500, perTon: 500, tp: 10500, age1: 0.10, age2: 0.20 },
+      { cls: 'Tanker (Flammable)', own: 'Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0075, od2: 0.0075, slab: 0, adj: -3000, perTon: 0, tp: 5700, age1: 0.10, age2: 0.20 },
+      { cls: 'Tanker (Flammable)', own: 'Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0075, od2: 0.0075, slab: 0, adj: -2500, perTon: 500, tp: 9000, age1: 0.10, age2: 0.20 },
+
+      { cls: 'Trailer/Trolley', own: 'Non-Govt', band: 'All', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -200, perTon: 0, tp: 1000, age1: 0, age2: 0 },
+      { cls: 'Trailer/Trolley', own: 'Govt', band: 'All', minCap: 0, od1: 0.0075, od2: 0.0075, slab: 0, adj: -200, perTon: 0, tp: 1000, age1: 0, age2: 0 },
+
+      { cls: 'Passenger Commercial (Bus/Minibus)', own: 'Non-Govt', band: 'Up to 14 seats', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -2000, perTon: 0, tp: 6500, age1: 0.10, age2: 0.20 },
+      { cls: 'Passenger Commercial (Bus/Minibus)', own: 'Non-Govt', band: '15–18 seats', minCap: 15, od1: 0.0125, od2: 0.0125, slab: 0, adj: -2000, perTon: 0, tp: 7500, age1: 0.10, age2: 0.20 },
+      { cls: 'Passenger Commercial (Bus/Minibus)', own: 'Non-Govt', band: '19–35 seats', minCap: 19, od1: 0.0125, od2: 0.0125, slab: 0, adj: -2500, perTon: 0, tp: 9000, age1: 0.10, age2: 0.20 },
+      { cls: 'Passenger Commercial (Bus/Minibus)', own: 'Non-Govt', band: 'Above 35 seats', minCap: 36, od1: 0.0125, od2: 0.0125, slab: 0, adj: -2500, perTon: 0, tp: 10000, age1: 0.10, age2: 0.20 },
+      { cls: 'Passenger Commercial (Bus/Minibus)', own: 'Govt', band: 'Up to 20 seats', minCap: 0, od1: 0.0075, od2: 0.0075, slab: 0, adj: -2000, perTon: 0, tp: 5500, age1: 0.10, age2: 0.20 },
+      { cls: 'Passenger Commercial (Bus/Minibus)', own: 'Govt', band: 'Above 20 seats', minCap: 21, od1: 0.0075, od2: 0.0075, slab: 0, adj: -2000, perTon: 0, tp: 8500, age1: 0.10, age2: 0.20 },
+
+      { cls: 'Taxi', own: 'Non-Govt', band: 'Below 1,000 cc', minCap: 0, od1: 0.02, od2: 0.02, slab: 0, adj: 1000, perTon: 0, tp: 3500, age1: 0, age2: 0.10 },
+      { cls: 'Taxi', own: 'Non-Govt', band: '1,000–1,600 cc', minCap: 1000, od1: 0.02, od2: 0.02, slab: 0, adj: 1000, perTon: 0, tp: 4500, age1: 0, age2: 0.10 },
+      { cls: 'Taxi', own: 'Non-Govt', band: 'Above 1,600 cc', minCap: 1601, od1: 0.02, od2: 0.02, slab: 0, adj: 500, perTon: 0, tp: 6500, age1: 0, age2: 0.10 },
+      { cls: 'Taxi', own: 'Govt', band: 'Below 1,000 cc', minCap: 0, od1: 0.02, od2: 0.02, slab: 0, adj: 1000, perTon: 0, tp: 3500, age1: 0, age2: 0.10 },
+      { cls: 'Taxi', own: 'Govt', band: '1,000–1,600 cc', minCap: 1000, od1: 0.02, od2: 0.02, slab: 0, adj: 1000, perTon: 0, tp: 4500, age1: 0, age2: 0.10 },
+      { cls: 'Taxi', own: 'Govt', band: 'Above 1,600 cc', minCap: 1601, od1: 0.02, od2: 0.02, slab: 0, adj: 500, perTon: 0, tp: 6500, age1: 0, age2: 0.10 },
+
+      { cls: 'Tempo/E-Rickshaw', own: 'Non-Govt', band: 'Up to 350 cc', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: 0, perTon: 0, tp: 2000, age1: 0.10, age2: 0.20 },
+      { cls: 'Tempo/E-Rickshaw', own: 'Non-Govt', band: 'Above 350 cc', minCap: 351, od1: 0.0125, od2: 0.0125, slab: 0, adj: 0, perTon: 0, tp: 3000, age1: 0.10, age2: 0.20 },
+      { cls: 'Tempo/E-Rickshaw', own: 'Govt', band: 'Up to 350 cc', minCap: 0, od1: 0.0075, od2: 0.0075, slab: 0, adj: 0, perTon: 0, tp: 1500, age1: 0.10, age2: 0.20 },
+      { cls: 'Tempo/E-Rickshaw', own: 'Govt', band: 'Above 350 cc', minCap: 351, od1: 0.0075, od2: 0.0075, slab: 0, adj: 0, perTon: 0, tp: 2500, age1: 0.10, age2: 0.20 },
+
+      { cls: 'Agriculture/Forestry Vehicle', own: 'Non-Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -1500, perTon: 0, tp: 6500, age1: 0.10, age2: 0.20 },
+      { cls: 'Agriculture/Forestry Vehicle', own: 'Non-Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0125, od2: 0.0125, slab: 0, adj: -3000, perTon: 500, tp: 10000, age1: 0.10, age2: 0.20 },
+      { cls: 'Agriculture/Forestry Vehicle', own: 'Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0075, od2: 0.0075, slab: 0, adj: -1500, perTon: 0, tp: 5500, age1: 0.10, age2: 0.20 },
+      { cls: 'Agriculture/Forestry Vehicle', own: 'Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0075, od2: 0.0075, slab: 0, adj: -3000, perTon: 500, tp: 8500, age1: 0.10, age2: 0.20 },
+
+      { cls: 'Tractor/Power Tiller', own: 'Non-Govt', band: 'Up to 15 HP', minCap: 0, od1: 0.01, od2: 0.01, slab: 0, adj: 0, perTon: 0, tp: 1500, age1: 0.10, age2: 0.20 },
+      { cls: 'Tractor/Power Tiller', own: 'Non-Govt', band: '15–20 HP', minCap: 15.01, od1: 0.01, od2: 0.01, slab: 0, adj: 0, perTon: 0, tp: 2000, age1: 0.10, age2: 0.20 },
+      { cls: 'Tractor/Power Tiller', own: 'Non-Govt', band: 'Above 20 HP', minCap: 20.01, od1: 0.01, od2: 0.01, slab: 0, adj: 0, perTon: 0, tp: 5500, age1: 0.10, age2: 0.20 },
+      { cls: 'Tractor/Power Tiller', own: 'Govt', band: 'Up to 15 HP', minCap: 0, od1: 0.005, od2: 0.005, slab: 0, adj: 0, perTon: 0, tp: 750, age1: 0.10, age2: 0.20 },
+      { cls: 'Tractor/Power Tiller', own: 'Govt', band: '15–20 HP', minCap: 15.01, od1: 0.005, od2: 0.005, slab: 0, adj: 0, perTon: 0, tp: 1000, age1: 0.10, age2: 0.20 },
+      { cls: 'Tractor/Power Tiller', own: 'Govt', band: 'Above 20 HP', minCap: 20.01, od1: 0.005, od2: 0.005, slab: 0, adj: 0, perTon: 0, tp: 2750, age1: 0.10, age2: 0.20 },
+
+      { cls: 'Construction Equipment', own: 'Non-Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -1500, perTon: 0, tp: 7500, age1: 0.15, age2: 0.25 },
+      { cls: 'Construction Equipment', own: 'Non-Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0125, od2: 0.0125, slab: 0, adj: -3000, perTon: 500, tp: 10000, age1: 0.15, age2: 0.25 },
+      { cls: 'Construction Equipment', own: 'Govt', band: 'Up to 3 tons', minCap: 0, od1: 0.0075, od2: 0.0075, slab: 0, adj: -1500, perTon: 0, tp: 6500, age1: 0.15, age2: 0.25 },
+      { cls: 'Construction Equipment', own: 'Govt', band: 'Above 3 tons', minCap: 3.001, od1: 0.0075, od2: 0.0075, slab: 0, adj: -3000, perTon: 500, tp: 8500, age1: 0.15, age2: 0.25 },
+
+      { cls: 'Construction Equipment (capacity not disclosed)', own: 'Non-Govt', band: 'Capacity not disclosed', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -4000, perTon: 0, tp: 12000, age1: 0.15, age2: 0.25 },
+      { cls: 'Construction Equipment (capacity not disclosed)', own: 'Govt', band: 'Capacity not disclosed', minCap: 0, od1: 0.0125, od2: 0.0125, slab: 0, adj: -4000, perTon: 0, tp: 10000, age1: 0.15, age2: 0.25 }
+    ];
+
+    // Table B: Class Attributes
+    const CLASS_ATTR = {
+      'Motorcycle': { unit: 'cc', excessGrp: 'Motorcycle', ncdGrp: 'Motorcycle', veGrp: 'Motorcycle', recovery: 0, terrorRate: 0.0005, minOD: 1000, privUseOk: false, privHireOk: false, paOk: false, staffPaOk: false },
+      'Private Car/Jeep/Van': { unit: 'cc', excessGrp: 'Private', ncdGrp: 'Private', veGrp: 'Other', recovery: 200, terrorRate: 0.0005, minOD: 2000, privUseOk: false, privHireOk: true, paOk: true, staffPaOk: false },
+      'Electric Private Vehicle': { unit: 'kW', excessGrp: 'Private', ncdGrp: 'Private', veGrp: 'Other', recovery: 200, terrorRate: 0.0005, minOD: 2000, privUseOk: false, privHireOk: true, paOk: true, staffPaOk: false },
+      'Goods Carrier': { unit: 'tons', excessGrp: 'Other commercial', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: true, privHireOk: false, paOk: true, staffPaOk: true },
+      'Tanker (Flammable)': { unit: 'tons', excessGrp: 'Tanker', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: true, privHireOk: false, paOk: true, staffPaOk: true },
+      'Trailer/Trolley': { unit: 'none', excessGrp: 'Trailer', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: false, privHireOk: false, paOk: false, staffPaOk: false },
+      'Passenger Commercial (Bus/Minibus)': { unit: 'seats', excessGrp: 'Other commercial', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: true, privHireOk: false, paOk: true, staffPaOk: true },
+      'Taxi': { unit: 'cc', excessGrp: 'Taxi', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: false, privHireOk: false, paOk: true, staffPaOk: false },
+      'Tempo/E-Rickshaw': { unit: 'cc', excessGrp: 'Tempo', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: true, privHireOk: false, paOk: true, staffPaOk: true },
+      'Agriculture/Forestry Vehicle': { unit: 'tons', excessGrp: 'Agriculture/Construction', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: true, privHireOk: false, paOk: true, staffPaOk: true },
+      'Tractor/Power Tiller': { unit: 'HP', excessGrp: 'Tractor/Power tiller', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 500, terrorRate: 0.001, minOD: 0, privUseOk: false, privHireOk: false, paOk: true, staffPaOk: true },
+      'Construction Equipment': { unit: 'tons', excessGrp: 'Agriculture/Construction', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 1000, terrorRate: 0.001, minOD: 0, privUseOk: true, privHireOk: false, paOk: true, staffPaOk: true },
+      'Construction Equipment (capacity not disclosed)': { unit: 'none', excessGrp: 'Agriculture/Construction', ncdGrp: 'Commercial', veGrp: 'Other', recovery: 1000, terrorRate: 0.001, minOD: 0, privUseOk: true, privHireOk: false, paOk: true, staffPaOk: true }
+    };
+
+    const COMPULSORY_EXCESS = {
+      'Motorcycle': [500, 500, 500],
+      'Private': [1000, 2000, 3000],
+      'Taxi': [2000, 3000, 4000],
+      'Tanker': [5000, 8000, 10000],
+      'Tempo': [1000, 2000, 3000],
+      'Other commercial': [2000, 4000, 6000],
+      'Agriculture/Construction': [5000, 7000, 10000],
+      'Tractor/Power tiller': [2000, 4000, 6000],
+      'Trailer': [500, 500, 500]
+    };
+
+    const NCD_SCALE = {
+      'Private': [0, 0.20, 0.30, 0.40, 0.45, 0.50],
+      'Commercial': [0, 0.15, 0.25, 0.30, 0.30, 0.30],
+      'Motorcycle': [0, 0.15, 0.25, 0.35, 0.35, 0.35]
+    };
+
+    const VE_SCALE = {
+      'Motorcycle': { 0: 0, 500: 0.10, 1000: 0.15, 2000: 0.20 },
+      'Other': { 0: 0, 1000: 0.10, 2000: 0.15, 5000: 0.20, 10000: 0.25 }
+    };
+
+    const SHORT_PERIOD = [
+      [246, 1.0], [215, 0.9], [185, 0.8], [154, 0.7], [124, 0.6],
+      [93, 0.5], [63, 0.4], [32, 0.3], [8, 0.2], [0, 0.1]
+    ];
+
+    const MOTOR_CHECKS = [
+      ['C1', 'Period <= 1 year (cl. 2.4)'],
+      ['C2', 'Proposal on or before issue (cl. 2.12)'],
+      ['C3', 'Premium received before risk start (cl. 3.2)'],
+      ['C4', 'Not issued after risk start (cl. 3.2)'],
+      ['C5', 'Declared value >= price list less dep. (cl. 3.5)'],
+      ['C6', 'Compulsory excess per Sch. 19'],
+      ['C7', 'Voluntary-excess discount rate (Sch. 19)'],
+      ['C8', 'NCD rate: years, claims, 35-day rule (Sch. 20)'],
+      ['C9', 'Direct discount rate (cl. 3.8(2) / Annex 21)'],
+      ['C10', 'Agent / commission rules (cl. 3.8(1), (3))'],
+      ['C11', 'OD rate — first slab (Sch. 7–17)'],
+      ['C12', 'OD rate — balance (Sch. 8)'],
+      ['C13', 'CC / fixed adjustment (Sch. 7–17)'],
+      ['C14', 'OD premium re-performance (Sch. 6–17)'],
+      ['C15', 'TP premium re-performance (Sch. 7–17)'],
+      ['C16', 'PA premium without discount (Sch. 18(1))'],
+      ['C17', 'Pool premium (riot, terror, PA pool)'],
+      ['C18', 'Stamp duty (Rs 20 comp. / Rs 10 TP only)'],
+      ['C19', 'VAT 13% on net premium (excl. stamp duty)'],
+      ['C20', 'Grand total per directive'],
+      ['C21', 'Receipt = grand total charged']
+    ];
+
+    let savedPolicies = [];
+    let editingIndex = -1;
+
+    function init() {
+      loadSavedPolicies();
+      bindInputs();
+      renderTariffReference();
+      updateClassControls();
+      calculateMotor();
+      renderSchedule();
+    }
+
+    function switchTab(tab) {
+      const vCalc = document.getElementById('view-calc');
+      const vTariff = document.getElementById('view-tariff');
+      const bCalc = document.getElementById('tab-btn-calc');
+      const bTariff = document.getElementById('tab-btn-tariff');
+      if (tab === 'calc') {
+        vCalc.classList.remove('hidden');
+        vTariff.classList.add('hidden');
+        bCalc.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+        bTariff.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white cursor-pointer';
+      } else {
+        vCalc.classList.add('hidden');
+        vTariff.classList.remove('hidden');
+        bTariff.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm cursor-pointer';
+        bCalc.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white cursor-pointer';
+      }
+    }
+
+    function bindInputs() {
+      const ids = [
+        'm-label', 'm-class', 'm-ownership', 'm-capacity', 'm-cover', 'm-value', 'm-source',
+        'm-reg-date', 'm-start-date', 'm-end-date', 'm-ncd-years', 'm-claim-exp', 'm-ve',
+        'm-private-use', 'm-private-hire', 'm-learner', 'm-disabled',
+        'm-pa-driver', 'm-pa-staff', 'm-pa-passenger', 'm-riot-pool', 'm-terror-pool', 'm-recovery', 'm-charged'
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          if (id === 'm-class') updateClassControls();
+          calculateMotor();
+        });
+        el.addEventListener('change', () => {
+          if (id === 'm-class') updateClassControls();
+          calculateMotor();
+        });
+      });
+    }
+
+    function updateClassControls() {
+      const cls = document.getElementById('m-class').value;
+      const attr = CLASS_ATTR[cls];
+      document.getElementById('m-capacity-label').textContent = attr.unit === 'none' ? 'Capacity (N/A)' : `Capacity (${attr.unit})`;
+
+      const veSelect = document.getElementById('m-ve');
+      const prevVe = veSelect.value;
+      const veOpts = attr.veGrp === 'Motorcycle'
+        ? [['0', 'Rs 0 (0%)'], ['500', 'Rs 500 (10%)'], ['1000', 'Rs 1,000 (15%)'], ['2000', 'Rs 2,000 (20%)']]
+        : [['0', 'Rs 0 (0%)'], ['1000', 'Rs 1,000 (10%)'], ['2000', 'Rs 2,000 (15%)'], ['5000', 'Rs 5,000 (20%)'], ['10000', 'Rs 10,000 (25%)']];
+      veSelect.innerHTML = veOpts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
+      if (veOpts.some(([v]) => v === prevVe)) veSelect.value = prevVe;
+
+      document.getElementById('m-private-use').disabled = !attr.privUseOk;
+      if (!attr.privUseOk) document.getElementById('m-private-use').checked = false;
+      document.getElementById('wrap-private-use').classList.toggle('opacity-50', !attr.privUseOk);
+
+      document.getElementById('m-private-hire').disabled = !attr.privHireOk;
+      if (!attr.privHireOk) document.getElementById('m-private-hire').checked = false;
+      document.getElementById('wrap-private-hire').classList.toggle('opacity-50', !attr.privHireOk);
+
+      const isMC = cls === 'Motorcycle';
+      document.getElementById('m-disabled').disabled = !isMC;
+      if (!isMC) document.getElementById('m-disabled').checked = false;
+      document.getElementById('wrap-disabled').classList.toggle('opacity-50', !isMC);
+
+      document.getElementById('m-pa-driver').disabled = !attr.paOk;
+      document.getElementById('m-pa-passenger').disabled = !attr.paOk;
+      document.getElementById('m-pa-staff').disabled = !attr.staffPaOk;
+      if (!attr.paOk) {
+        document.getElementById('m-pa-driver').value = 0;
+        document.getElementById('m-pa-passenger').value = 0;
+      }
+      if (!attr.staffPaOk) {
+        document.getElementById('m-pa-staff').value = 0;
+      }
+    }
+
+    function lookupTariffRow(cls, own, cap) {
+      const matches = TARIFF_ROWS.filter(r => r.cls === cls && r.own === own);
+      let chosen = matches[0];
+      for (const row of matches) {
+        if (cap >= row.minCap) chosen = row;
+      }
+      return chosen;
+    }
+
+    function getShortPeriodFactor(days) {
+      if (days <= 0) return 1;
+      for (const [minDays, factor] of SHORT_PERIOD) {
+        if (days >= minDays) return factor;
+      }
+      return 1;
+    }
+
+    function calculateMotor() {
+      const label = document.getElementById('m-label').value.trim();
+      const cls = document.getElementById('m-class').value;
+      const own = document.getElementById('m-ownership').value;
+      const cap = parseFloat(document.getElementById('m-capacity').value) || 0;
+      const cover = document.getElementById('m-cover').value;
+      const declaredVal = parseFloat(document.getElementById('m-value').value) || 0;
+      const source = document.getElementById('m-source').value;
+
+      const regDateStr = document.getElementById('m-reg-date').value;
+      const startDateStr = document.getElementById('m-start-date').value;
+      const endDateStr = document.getElementById('m-end-date').value;
+
+      const regDate = regDateStr ? new Date(regDateStr + 'T00:00:00') : null;
+      const startDate = startDateStr ? new Date(startDateStr + 'T00:00:00') : null;
+      const endDate = endDateStr ? new Date(endDateStr + 'T00:00:00') : null;
+
+      // Rate version by Risk Start Date (v2 on/after 2025-07-17 -> 2.5% direct discount; before -> 10%)
+      const isV2 = !startDateStr || startDateStr >= '2025-07-17';
+      const version = isV2 ? 2 : 1;
+      const directDiscRate = isV2 ? 0.025 : 0.10;
+      const paRatePerPerson = own === 'Govt' ? 600 : 700;
+
+      // Age & Period
+      const ageYears = (regDate && startDate) ? Math.max(0, (startDate - regDate) / (365.25 * 86400000)) : 0;
+      const periodDays = (startDate && endDate) ? Math.max(1, Math.round((endDate - startDate) / 86400000) + 1) : 365;
+      const shortFactor = getShortPeriodFactor(periodDays);
+
+      const attr = CLASS_ATTR[cls];
+      const tariff = lookupTariffRow(cls, own, cap);
+
+      // Compulsory excess by group & vehicle age
+      const ageIdx = ageYears < 5 ? 0 : (ageYears <= 10 ? 1 : 2);
+      const compulsoryExcess = (COMPULSORY_EXCESS[attr.excessGrp] || [2000, 2000, 2000])[ageIdx];
+
+      // OD Calculation (Comprehensive only)
+      let odSlab1 = 0, odSlab2 = 0, fixedAdj = 0, perTonLoad = 0, basicOD = 0;
+      let useAdj = 0, ageLoadPct = 0, ageLoad = 0, odBeforeDisc = 0;
+      let vePct = 0, veDisc = 0, ncdAllowed = 0, ncdOD = 0, directDisc = 0, disabledDisc = 0;
+      let minODApplied = 0, recoveryCov = 0, expectedOD = 0;
+
+      const ncdYears = Math.min(5, Math.max(0, parseInt(document.getElementById('m-ncd-years').value, 10) || 0));
+      const claimExp = document.getElementById('m-claim-exp').value;
+      ncdAllowed = (claimExp === 'Y') ? 0 : NCD_SCALE[attr.ncdGrp][ncdYears];
+
+      if (cover === 'Comprehensive') {
+        if (tariff.slab > 0) {
+          odSlab1 = tariff.od1 * Math.min(declaredVal, tariff.slab);
+          odSlab2 = tariff.od2 * Math.max(0, declaredVal - tariff.slab);
+        } else {
+          odSlab1 = 0;
+          odSlab2 = tariff.od2 * declaredVal;
+        }
+        fixedAdj = tariff.adj;
+        perTonLoad = (attr.unit === 'tons' && cap > 3 && tariff.perTon > 0) ? (cap - 3) * tariff.perTon : 0;
+        basicOD = Math.max(0, odSlab1 + odSlab2 + fixedAdj + perTonLoad);
+
+        let usePct = 0;
+        if (attr.privUseOk && document.getElementById('m-private-use').checked) usePct -= 0.25;
+        if (attr.privHireOk && document.getElementById('m-private-hire').checked) usePct += 0.10;
+        if (document.getElementById('m-learner').checked) usePct += 0.25;
+        useAdj = basicOD * usePct;
+
+        ageLoadPct = ageYears > 10 ? tariff.age2 : (ageYears >= 5 ? tariff.age1 : 0);
+        ageLoad = (basicOD + useAdj) * ageLoadPct;
+        odBeforeDisc = basicOD + useAdj + ageLoad;
+
+        const veAmt = parseInt(document.getElementById('m-ve').value, 10) || 0;
+        vePct = (VE_SCALE[attr.veGrp] && VE_SCALE[attr.veGrp][veAmt]) || 0;
+        veDisc = odBeforeDisc * vePct;
+
+        ncdOD = (odBeforeDisc - veDisc) * ncdAllowed;
+        const afterNCD = odBeforeDisc - veDisc - ncdOD;
+
+        directDisc = source === 'Direct' ? afterNCD * directDiscRate : 0;
+        const afterDirect = afterNCD - directDisc;
+
+        disabledDisc = (cls === 'Motorcycle' && document.getElementById('m-disabled').checked) ? afterDirect * 0.25 : 0;
+        const afterDisabled = afterDirect - disabledDisc;
+
+        minODApplied = Math.max(attr.minOD, afterDisabled);
+        recoveryCov = document.getElementById('m-recovery').checked ? attr.recovery : 0;
+        expectedOD = (minODApplied + recoveryCov) * shortFactor;
+      }
+
+      // TP Calculation (NCD applies to TP too per Sch. 6)
+      const tpBand = tariff.tp;
+      const ncdTP = tpBand * ncdAllowed;
+      const expectedTP = (tpBand - ncdTP) * shortFactor;
+
+      // PA Calculation (no discount on PA)
+      const paDriver = attr.paOk ? (parseInt(document.getElementById('m-pa-driver').value, 10) || 0) : 0;
+      const paStaff = attr.staffPaOk ? (parseInt(document.getElementById('m-pa-staff').value, 10) || 0) : 0;
+      const paPass = attr.paOk ? (parseInt(document.getElementById('m-pa-passenger').value, 10) || 0) : 0;
+      const personsPA = paDriver + paStaff + paPass;
+      const expectedPA = personsPA * paRatePerPerson;
+
+      // Pool Calculation
+      const riotOn = document.getElementById('m-riot-pool').checked;
+      const terrorOn = document.getElementById('m-terror-pool').checked;
+      const riotPool = (cover === 'Comprehensive' && riotOn) ? declaredVal * 0.001 : 0;
+      const terrorPool = (cover === 'Comprehensive' && terrorOn) ? declaredVal * attr.terrorRate : 0;
+      const paPool = (riotOn || terrorOn) ? personsPA * 125 : 0;
+      const expectedPool = riotPool + terrorPool + paPool;
+
+      // Totals
+      const netPremium = expectedOD + expectedTP + expectedPA + expectedPool;
+      const stampDuty = cover === 'Comprehensive' ? 20 : 10;
+      const vat = netPremium * 0.13;
+      const grandTotal = netPremium + stampDuty + vat;
+      const maxCommission = source === 'Agent' ? (expectedOD + expectedPA) * 0.10 : 0;
+
+      // Update UI
+      const badge = document.getElementById('r-version-badge');
+      badge.textContent = isV2 ? 'Rate Version 2 (2.5% Direct)' : 'Rate Version 1 (10% Direct)';
+
+      document.getElementById('r-grand-total').textContent = formatNPR(grandTotal);
+      document.getElementById('r-band-info').textContent = `${tariff.band} · ${periodDays} days (SF ${shortFactor}) · Age ${ageYears.toFixed(1)} yrs`;
+      document.getElementById('r-net').textContent = formatNPR(netPremium);
+      document.getElementById('r-stamp').textContent = formatNPR(stampDuty);
+      document.getElementById('r-vat').textContent = formatNPR(vat);
+
+      document.getElementById('r-od').textContent = formatNPR(expectedOD);
+      document.getElementById('r-od-sub').textContent = cover === 'Comprehensive'
+        ? `NCD ${(ncdAllowed * 100).toFixed(0)}% · Direct ${source === 'Direct' ? (directDiscRate * 100).toFixed(1) + '%' : '0%'}`
+        : 'Third Party Only (No OD)';
+
+      document.getElementById('r-tp').textContent = formatNPR(expectedTP);
+      document.getElementById('r-tp-sub').textContent = `Band ${formatAmount(tpBand)} − NCD ${formatAmount(ncdTP)}`;
+
+      document.getElementById('r-pa').textContent = formatNPR(expectedPA);
+      document.getElementById('r-pa-sub').textContent = `${personsPA} person(s) × Rs ${paRatePerPerson}`;
+
+      document.getElementById('r-pool').textContent = formatNPR(expectedPool);
+      document.getElementById('r-pool-sub').textContent = `Riot ${formatAmount(riotPool)} + Terror ${formatAmount(terrorPool)} + PA ${formatAmount(paPool)}`;
+
+      document.getElementById('r-excess-pill').textContent = `Compulsory Excess: Rs ${compulsoryExcess.toLocaleString('en-US')}`;
+
+      const chargedRaw = parseFloat(document.getElementById('m-charged').value);
+      const diffBox = document.getElementById('r-diff-box');
+      if (!isNaN(chargedRaw) && chargedRaw > 0) {
+        const diff = chargedRaw - grandTotal;
+        diffBox.classList.remove('hidden');
+        const diffEl = document.getElementById('r-diff-val');
+        diffEl.textContent = `${diff >= 0 ? '+' : ''}${formatNPR(diff)}`;
+        diffEl.className = Math.abs(diff) <= 5 ? 'text-sm font-bold text-emerald-300' : 'text-sm font-bold text-rose-300';
+      } else {
+        diffBox.classList.add('hidden');
+      }
+
+      // Render working steps
+      const stepsEl = document.getElementById('r-steps');
+      const lines = cover === 'Comprehensive'
+        ? [
+            ['1st Slab OD (' + (tariff.od1 * 100).toFixed(2) + '%)', formatNPR(odSlab1)],
+            ['Balance OD (' + (tariff.od2 * 100).toFixed(2) + '%)', formatNPR(odSlab2)],
+            ['Fixed / CC Adjustment', formatNPR(fixedAdj)],
+            ...(perTonLoad ? [['Per-Ton Loading (>3t)', formatNPR(perTonLoad)]] : []),
+            ['Basic OD Premium', formatNPR(basicOD), true],
+            ...(useAdj !== 0 ? [['Use Adjustment', formatNPR(useAdj)]] : []),
+            ...(ageLoad !== 0 ? [[`Age Loading (${(ageLoadPct * 100).toFixed(0)}%)`, formatNPR(ageLoad)]] : []),
+            ...(veDisc > 0 ? [[`Voluntary Excess (−${(vePct * 100).toFixed(0)}%)`, '−' + formatNPR(veDisc)]] : []),
+            ...(ncdOD > 0 ? [[`NCD (−${(ncdAllowed * 100).toFixed(0)}%)`, '−' + formatNPR(ncdOD)]] : []),
+            ...(directDisc > 0 ? [[`Direct Discount (−${(directDiscRate * 100).toFixed(1)}%)`, '−' + formatNPR(directDisc)]] : []),
+            ...(disabledDisc > 0 ? [['Disabled MC Discount (−25%)', '−' + formatNPR(disabledDisc)]] : []),
+            ...(recoveryCov > 0 ? [['Recovery-to-Road Cover', formatNPR(recoveryCov)]] : []),
+            ['Expected OD Premium', formatNPR(expectedOD), true],
+            ...(maxCommission > 0 ? [['Max Agent Commission (10% of OD+PA)', formatNPR(maxCommission)]] : [])
+          ]
+        : [
+            ['Cover Type', 'Third Party Only (No OD)'],
+            ['TP Tariff Band', formatNPR(tpBand)],
+            ['NCD on TP (−' + (ncdAllowed * 100).toFixed(0) + '%)', '−' + formatNPR(ncdTP)],
+            ['Expected TP Premium', formatNPR(expectedTP), true]
+          ];
+
+      stepsEl.innerHTML = lines.map(([k, v, bold]) => `
+        <div class="flex justify-between gap-2 ${bold ? 'font-bold text-slate-900 pt-1 border-t border-slate-100' : ''}">
+          <span>${escapeHTML(k)}</span>
+          <span class="font-mono">${escapeHTML(v)}</span>
+        </div>
+      `).join('');
+
+      return {
+        label,
+        cls,
+        own,
+        cap,
+        band: tariff.band,
+        cover,
+        declaredVal,
+        source,
+        regDateStr,
+        startDateStr,
+        endDateStr,
+        ncdYears,
+        claimExp,
+        veAmt: parseInt(document.getElementById('m-ve').value, 10) || 0,
+        privUse: document.getElementById('m-private-use').checked,
+        privHire: document.getElementById('m-private-hire').checked,
+        learner: document.getElementById('m-learner').checked,
+        disabled: document.getElementById('m-disabled').checked,
+        paDriver,
+        paStaff,
+        paPass,
+        riotOn,
+        terrorOn,
+        recoveryOn: document.getElementById('m-recovery').checked,
+        charged: isNaN(chargedRaw) ? '' : chargedRaw,
+        version,
+        expectedOD,
+        expectedTP,
+        expectedPA,
+        expectedPool,
+        netPremium,
+        stampDuty,
+        vat,
+        grandTotal
+      };
+    }
+
+    // ==================== MULTI-POLICY SCHEDULE ====================
+    function loadSavedPolicies() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        savedPolicies = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(savedPolicies)) savedPolicies = [];
+      } catch {
+        savedPolicies = [];
+      }
+    }
+
+    function persistPolicies() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedPolicies));
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function saveCurrentPolicy() {
+      const data = calculateMotor();
+      if (editingIndex >= 0 && editingIndex < savedPolicies.length) {
+        data.label = data.label || savedPolicies[editingIndex].label;
+        savedPolicies[editingIndex] = data;
+        showToast(`Updated "${data.label}".`);
+        editingIndex = -1;
+        updateEditUI();
+      } else {
+        data.label = data.label || `Policy #${savedPolicies.length + 1} (${data.cls})`;
+        savedPolicies.push(data);
+        showToast(`Added "${data.label}" to schedule.`);
+      }
+
+      document.getElementById('m-label').value = '';
+      document.getElementById('m-charged').value = '';
+      persistPolicies();
+      renderSchedule();
+      document.getElementById('m-label').focus();
+    }
+
+    function editPolicy(idx) {
+      const p = savedPolicies[idx];
+      if (!p) return;
+      editingIndex = idx;
+
+      document.getElementById('m-label').value = p.label || '';
+      document.getElementById('m-class').value = p.cls;
+      updateClassControls();
+      document.getElementById('m-ownership').value = p.own;
+      document.getElementById('m-capacity').value = p.cap;
+      document.getElementById('m-cover').value = p.cover;
+      document.getElementById('m-value').value = p.declaredVal;
+      document.getElementById('m-source').value = p.source;
+      document.getElementById('m-reg-date').value = p.regDateStr || '';
+      document.getElementById('m-start-date').value = p.startDateStr || '';
+      document.getElementById('m-end-date').value = p.endDateStr || '';
+      document.getElementById('m-ncd-years').value = String(p.ncdYears);
+      document.getElementById('m-claim-exp').value = p.claimExp;
+      document.getElementById('m-ve').value = String(p.veAmt);
+      document.getElementById('m-private-use').checked = !!p.privUse;
+      document.getElementById('m-private-hire').checked = !!p.privHire;
+      document.getElementById('m-learner').checked = !!p.learner;
+      document.getElementById('m-disabled').checked = !!p.disabled;
+      document.getElementById('m-pa-driver').value = p.paDriver;
+      document.getElementById('m-pa-staff').value = p.paStaff;
+      document.getElementById('m-pa-passenger').value = p.paPass;
+      document.getElementById('m-riot-pool').checked = !!p.riotOn;
+      document.getElementById('m-terror-pool').checked = !!p.terrorOn;
+      document.getElementById('m-recovery').checked = !!p.recoveryOn;
+      document.getElementById('m-charged').value = p.charged !== '' && p.charged !== undefined ? p.charged : '';
+
+      calculateMotor();
+      updateEditUI();
+      renderSchedule();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEditPolicy() {
+      editingIndex = -1;
+      document.getElementById('m-label').value = '';
+      updateEditUI();
+      renderSchedule();
+    }
+
+    function updateEditUI() {
+      const btn = document.getElementById('btn-add-next-item');
+      const cancelBtn = document.getElementById('btn-cancel-edit');
+      const hint = document.getElementById('calc-edit-hint');
+      if (editingIndex >= 0) {
+        btn.innerHTML = '<span>Update Item</span>';
+        cancelBtn.classList.remove('hidden');
+        hint.textContent = `Editing Item #${editingIndex + 1}. Save changes or cancel.`;
+      } else {
+        btn.innerHTML = '<span>+ Add Next Item</span>';
+        cancelBtn.classList.add('hidden');
+        hint.innerHTML = 'Click <strong>+ Add Next Item</strong> to save this policy into the schedule below and calculate combined totals.';
+      }
+    }
+
+    function deletePolicy(idx) {
+      const removed = savedPolicies.splice(idx, 1)[0];
+      if (editingIndex === idx) cancelEditPolicy();
+      else if (editingIndex > idx) {
+        editingIndex -= 1;
+        updateEditUI();
+      }
+      persistPolicies();
+      renderSchedule();
+      if (removed) showToast(`Removed "${removed.label}".`);
+    }
+
+    function clearAllPolicies() {
+      if (savedPolicies.length === 0) {
+        showToast('Schedule is already empty.');
+        return;
+      }
+      savedPolicies = [];
+      cancelEditPolicy();
+      persistPolicies();
+      renderSchedule();
+      showToast('Cleared saved motor schedule.');
+    }
+
+    function renderSchedule() {
+      const tbody = document.getElementById('m-schedule-body');
+      const tfoot = document.getElementById('m-schedule-foot');
+      const badge = document.getElementById('m-items-count');
+      badge.textContent = `${savedPolicies.length} ${savedPolicies.length === 1 ? 'item' : 'items'}`;
+
+      if (savedPolicies.length === 0) {
+        tfoot.classList.add('hidden');
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="13" class="px-4 py-8 text-center text-slate-400">
+              No policies added yet. Fill in the calculator above and click <strong>+ Add Next Item</strong> to add your first policy.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let tVal = 0, tOd = 0, tTp = 0, tPa = 0, tPool = 0, tNet = 0, tStamp = 0, tVat = 0, tGrand = 0;
+
+      tbody.innerHTML = savedPolicies.map((p, idx) => {
+        tVal += p.declaredVal;
+        tOd += p.expectedOD;
+        tTp += p.expectedTP;
+        tPa += p.expectedPA;
+        tPool += p.expectedPool;
+        tNet += p.netPremium;
+        tStamp += p.stampDuty;
+        tVat += p.vat;
+        tGrand += p.grandTotal;
+
+        return `
+          <tr class="hover:bg-slate-50 transition ${editingIndex === idx ? 'bg-amber-50/70' : ''}">
+            <td class="px-3 py-3 font-mono font-bold text-slate-500">${idx + 1}</td>
+            <td class="px-3 py-3 font-semibold text-slate-900">
+              <div>${escapeHTML(p.label)}</div>
+              <div class="text-[11px] font-normal text-slate-400">${escapeHTML(p.source)} · v${p.version}</div>
+            </td>
+            <td class="px-3 py-3">
+              <div class="font-medium text-slate-800">${escapeHTML(p.cls)}</div>
+              <div class="text-[11px] text-slate-400">${escapeHTML(p.band)} · ${escapeHTML(p.cover)}</div>
+            </td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(p.cover === 'Comprehensive' ? p.declaredVal : 0)}</td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(p.expectedOD)}</td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(p.expectedTP)}</td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(p.expectedPA)}</td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(p.expectedPool)}</td>
+            <td class="px-3 py-3 text-right font-mono font-semibold text-emerald-700">${formatAmount(p.netPremium)}</td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(p.stampDuty)}</td>
+            <td class="px-3 py-3 text-right font-mono text-blue-700">${formatAmount(p.vat)}</td>
+            <td class="px-3 py-3 text-right font-mono font-extrabold text-slate-900">${formatAmount(p.grandTotal)}</td>
+            <td class="no-print px-3 py-3 text-center whitespace-nowrap">
+              <button type="button" onclick="editPolicy(${idx})" class="text-blue-600 hover:text-blue-800 font-semibold mr-2 cursor-pointer">Edit</button>
+              <button type="button" onclick="deletePolicy(${idx})" class="text-rose-600 hover:text-rose-800 font-semibold cursor-pointer">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tot-m-count').textContent = savedPolicies.length;
+      document.getElementById('tot-m-val').textContent = formatNPR(tVal);
+      document.getElementById('tot-m-od').textContent = formatNPR(tOd);
+      document.getElementById('tot-m-tp').textContent = formatNPR(tTp);
+      document.getElementById('tot-m-pa').textContent = formatNPR(tPa);
+      document.getElementById('tot-m-pool').textContent = formatNPR(tPool);
+      document.getElementById('tot-m-net').textContent = formatNPR(tNet);
+      document.getElementById('tot-m-stamp').textContent = formatNPR(tStamp);
+      document.getElementById('tot-m-vat').textContent = formatNPR(tVat);
+      document.getElementById('tot-m-grand').textContent = formatNPR(tGrand);
+      tfoot.classList.remove('hidden');
+    }
+
+    function exportMotorCSV() {
+      if (savedPolicies.length === 0) {
+        showToast('Add at least one policy before exporting.');
+        return;
+      }
+      const rows = [
+        ['Nepal Motor Insurance Tariff Directive 2073 — Schedule'],
+        ['#', 'Policy / Vehicle', 'Class', 'Ownership', 'Band', 'Cover', 'Declared Value (Rs)', 'OD (Rs)', 'TP (Rs)', 'PA (Rs)', 'Pool (Rs)', 'Net Premium (Rs)', 'Stamp Duty (Rs)', 'VAT 13% (Rs)', 'Grand Total (Rs)']
+      ];
+      let tVal = 0, tOd = 0, tTp = 0, tPa = 0, tPool = 0, tNet = 0, tStamp = 0, tVat = 0, tGrand = 0;
+
+      savedPolicies.forEach((p, idx) => {
+        tVal += p.declaredVal; tOd += p.expectedOD; tTp += p.expectedTP; tPa += p.expectedPA;
+        tPool += p.expectedPool; tNet += p.netPremium; tStamp += p.stampDuty; tVat += p.vat; tGrand += p.grandTotal;
+        rows.push([
+          idx + 1, p.label, p.cls, p.own, p.band, p.cover,
+          p.declaredVal.toFixed(2), p.expectedOD.toFixed(2), p.expectedTP.toFixed(2),
+          p.expectedPA.toFixed(2), p.expectedPool.toFixed(2), p.netPremium.toFixed(2),
+          p.stampDuty.toFixed(2), p.vat.toFixed(2), p.grandTotal.toFixed(2)
+        ]);
+      });
+
+      rows.push([
+        'TOTAL', `${savedPolicies.length} Items`, '', '', '', '',
+        tVal.toFixed(2), tOd.toFixed(2), tTp.toFixed(2), tPa.toFixed(2),
+        tPool.toFixed(2), tNet.toFixed(2), tStamp.toFixed(2), tVat.toFixed(2), tGrand.toFixed(2)
+      ]);
+
+      const csv = rows.map(r => r.map(c => `"${String(c || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Nepal_Motor_Insurance_Schedule.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported Motor schedule as CSV.');
+    }
+
+    function loadSamplePolicy() {
+      cancelEditPolicy();
+      document.getElementById('m-label').value = '45 CD 010 (Embassy of Qatar)';
+      document.getElementById('m-class').value = 'Private Car/Jeep/Van';
+      updateClassControls();
+      document.getElementById('m-ownership').value = 'Non-Govt';
+      document.getElementById('m-capacity').value = 2362;
+      document.getElementById('m-cover').value = 'Comprehensive';
+      document.getElementById('m-value').value = 16200000;
+      document.getElementById('m-source').value = 'Direct';
+      document.getElementById('m-reg-date').value = '2019-11-21';
+      document.getElementById('m-start-date').value = '2026-09-21';
+      document.getElementById('m-end-date').value = '2027-09-20';
+      document.getElementById('m-ncd-years').value = '5';
+      document.getElementById('m-claim-exp').value = 'N';
+      document.getElementById('m-ve').value = '0';
+      document.getElementById('m-pa-driver').value = 1;
+      document.getElementById('m-pa-staff').value = 0;
+      document.getElementById('m-pa-passenger').value = 6;
+      document.getElementById('m-riot-pool').checked = true;
+      document.getElementById('m-terror-pool').checked = true;
+      document.getElementById('m-recovery').checked = true;
+      document.getElementById('m-charged').value = '131842.41';
+      calculateMotor();
+      showToast('Loaded sample file 45 CD 010.');
+    }
+
+    function renderTariffReference() {
+      const tbody = document.getElementById('tariff-table-body');
+      tbody.innerHTML = TARIFF_ROWS.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2 font-medium text-slate-900">${escapeHTML(r.cls)}</td>
+          <td class="p-2 text-slate-600">${escapeHTML(r.own)}</td>
+          <td class="p-2 text-slate-600">${escapeHTML(r.band)}</td>
+          <td class="p-2 text-right font-mono">${(r.od1 * 100).toFixed(2)}%</td>
+          <td class="p-2 text-right font-mono">${(r.od2 * 100).toFixed(2)}%</td>
+          <td class="p-2 text-right font-mono">${r.adj}</td>
+          <td class="p-2 text-right font-mono font-semibold">Rs ${r.tp.toLocaleString('en-US')}</td>
+          <td class="p-2 text-right font-mono">${(r.age1 * 100).toFixed(0)}% / ${(r.age2 * 100).toFixed(0)}%</td>
+        </tr>
+      `).join('');
+
+      const checksGrid = document.getElementById('checks-ref-grid');
+      checksGrid.innerHTML = MOTOR_CHECKS.map(([code, desc]) => `
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-slate-900 text-white font-mono font-bold text-[11px] shrink-0">${code}</span>
+          <span class="text-slate-700">${escapeHTML(desc)}</span>
+        </div>
+      `).join('');
+    }
+
+    function formatAmount(amount) {
+      return amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatNPR(amount) {
+      return 'NPR ' + formatAmount(amount);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
