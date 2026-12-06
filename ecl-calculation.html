@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepal NFRS 9 ECL Calculation &amp; Audit Compliance Checklist</title>
+  <!-- Tailwind CSS via CDN for modern, responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* Custom scrollbar for sleekness */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Smooth accordion chevron rotation */
+    .chevron-icon {
+      transition: transform 0.2s ease-in-out;
+    }
+    .collapsed .chevron-icon {
+      transform: rotate(-90deg);
+    }
+
+    /* Print-friendly Audit Working Paper styles */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .section-body {
+        display: block !important;
+      }
+      .shadow-sm, .shadow, .shadow-md, .shadow-lg {
+        box-shadow: none !important;
+      }
+      .border {
+        border-color: #cbd5e1 !important;
+      }
+      input, select, textarea {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        color: #0f172a !important;
+      }
+      header {
+        background-color: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .status-badge-print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOP EXECUTIVE HEADER ==================== -->
+  <header class="bg-[#0f172a] text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+            <span>Nepal Rastra Bank (NRB) Regulatory Compliance</span>
+            <span class="text-slate-500">•</span>
+            <span>NFRS 9 Framework</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Nepal NFRS 9 ECL Calculation &amp; Audit Compliance Checklist
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            Aligned with NRB ECL Guidelines 2024, First Amendment (Notice No. 2 &amp; 3/2082-83), and Guidance Note on Interest Income Recognition 2025
+          </p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="no-print flex bg-slate-800/80 p-1 rounded-xl border border-slate-700 self-start md:self-center">
+          <button id="tab-btn-checklist" onclick="switchTab('checklist')"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
+            ECL Compliance Checklist
+          </button>
+          <button id="tab-btn-calculator" onclick="switchTab('calculator')"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
+            Quick ECL &amp; NRB Backstop Calculator
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ============================================================ -->
+    <!-- TAB 1: ECL COMPLIANCE CHECKLIST                              -->
+    <!-- ============================================================ -->
+    <div id="view-checklist" class="space-y-6">
+
+      <!-- 1. Engagement / Audit Metadata Card -->
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            Engagement &amp; Audit Metadata
+          </h2>
+          <span class="no-print text-xs text-slate-400 flex items-center gap-1" id="autosave-indicator">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Auto-saved locally
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">BFI / Institution Name</label>
+            <input type="text" id="meta-institution" placeholder="e.g., Himalayan Commercial Bank Ltd."
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Branch / Portfolio</label>
+            <input type="text" id="meta-portfolio" placeholder="e.g., Corporate &amp; SME Loan Portfolio"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Fiscal Year (BS)</label>
+            <select id="meta-fy"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+              <option value="FY 2081/82">FY 2081/82</option>
+              <option value="FY 2082/83" selected>FY 2082/83</option>
+              <option value="FY 2083/84">FY 2083/84</option>
+              <option value="FY 2084/85">FY 2084/85</option>
+              <option value="FY 2085/86">FY 2085/86</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Reporting Date</label>
+            <input type="date" id="meta-date"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Prepared By</label>
+            <input type="text" id="meta-prepared" placeholder="Name / Designation"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Reviewed By</label>
+            <input type="text" id="meta-reviewed" placeholder="Engagement Partner / Risk Head"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Live KPI Dashboard Bar -->
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm font-bold text-slate-800">Overall Compliance Completion</span>
+              <span id="kpi-progress-text" class="text-sm font-extrabold text-slate-900">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+              <div id="kpi-progress-bar" class="bg-emerald-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 lg:w-auto">
+            <div class="bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-center min-w-[90px]">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Total</div>
+              <div id="kpi-total" class="text-lg font-extrabold text-slate-900">0</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2 text-center min-w-[90px]">
+              <div class="text-xs font-semibold text-emerald-700 uppercase">Complied</div>
+              <div id="kpi-complied" class="text-lg font-extrabold text-emerald-700">0</div>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 text-center min-w-[90px]">
+              <div class="text-xs font-semibold text-rose-700 uppercase">Exception</div>
+              <div id="kpi-exception" class="text-lg font-extrabold text-rose-700">0</div>
+            </div>
+            <div class="bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-center min-w-[90px]">
+              <div class="text-xs font-semibold text-slate-600 uppercase">N/A</div>
+              <div id="kpi-na" class="text-lg font-extrabold text-slate-700">0</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-center min-w-[90px] col-span-2 sm:col-span-1">
+              <div class="text-xs font-semibold text-amber-700 uppercase">Pending</div>
+              <div id="kpi-pending" class="text-lg font-extrabold text-amber-700">0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Toolbar (Search, Filters, Actions) -->
+      <section class="no-print bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-col lg:flex-row gap-3 justify-between">
+          <!-- Search -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search by code, keyword, or NRB ref..."
+              class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 focus:border-slate-900 outline-none">
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="expandAllSections()" class="px-3 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
+              Expand All
+            </button>
+            <button onclick="collapseAllSections()" class="px-3 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition">
+              Collapse All
+            </button>
+            <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+            <button onclick="exportCSV()" class="px-3 py-2 text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg transition">
+              Export CSV
+            </button>
+            <button onclick="exportJSON()" class="px-3 py-2 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg transition">
+              Export JSON
+            </button>
+            <button onclick="window.print()" class="px-3 py-2 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition">
+              Print / Save PDF
+            </button>
+            <button onclick="openResetModal()" class="px-3 py-2 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg transition">
+              Reset All
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Filter Status:</span>
+          <button onclick="setStatusFilter('ALL')" data-filter="ALL" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition">All</button>
+          <button onclick="setStatusFilter('Pending')" data-filter="Pending" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-800 transition">Pending</button>
+          <button onclick="setStatusFilter('Complied')" data-filter="Complied" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-800 transition">Complied</button>
+          <button onclick="setStatusFilter('Exception')" data-filter="Exception" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-rose-800 transition">Exception</button>
+          <button onclick="setStatusFilter('N/A')" data-filter="N/A" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-800 transition">N/A</button>
+        </div>
+      </section>
+
+      <!-- 4. Checklist Sections Container -->
+      <div id="checklist-container" class="space-y-4">
+        <!-- Dynamically rendered by JavaScript -->
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TAB 2: QUICK ECL & NRB BACKSTOP CALCULATOR                   -->
+    <!-- ============================================================ -->
+    <div id="view-calculator" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Calculator Inputs -->
+        <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-bold text-slate-900">ECL &amp; NRB Backstop Parameters</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Compute collective NFRS 9 ECL and test against NRB Prudential Provisioning Floor.</p>
+          </div>
+
+          <!-- Exposure Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">On-Balance Sheet Exposure (NPR)</label>
+              <input type="number" id="calc-on-bs" value="10000000" min="0" step="10000"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Off-Balance Sheet Exposure (NPR)</label>
+              <input type="number" id="calc-off-bs" value="2000000" min="0" step="10000"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+          </div>
+
+          <!-- CCF & Stage -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">NRB Prescribed CCF</label>
+              <select id="calc-ccf" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <option value="0">0% — Revocable Credit Commitments</option>
+                <option value="0.10">10% — Forward Exchange Contracts</option>
+                <option value="0.20" selected>20% — Short-Term LC (&le;6m) / Irrevocable (&le;1yr)</option>
+                <option value="0.40">40% — Performance / Bid Bonds</option>
+                <option value="0.50">50% — Long-Term Irrevocable (&gt;1yr)</option>
+                <option value="1.00">100% — Financial Guarantee / Direct Credit Substitute</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Loan Stage (NFRS 9)</label>
+              <select id="calc-stage" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <option value="Stage 1">Stage 1 — Performing (12-Month ECL)</option>
+                <option value="Stage 2">Stage 2 — SICR / Watchlist (Lifetime ECL)</option>
+                <option value="Stage 3">Stage 3 — Credit-Impaired / NPL (Lifetime ECL)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PD, EIR, Time Horizon -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">PIT PD (%)</label>
+              <input type="number" id="calc-pd" value="2.50" min="0" max="100" step="0.05"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Effective Interest Rate (EIR %)</label>
+              <input type="number" id="calc-eir" value="10.50" min="0" max="100" step="0.1"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Time Horizon (Years)</label>
+              <input type="number" id="calc-years" value="1" min="0" max="30" step="0.5"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+          </div>
+
+          <!-- LGD Mode Toggle -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase text-slate-700">LGD Calculation Mode</span>
+              <div class="inline-flex bg-slate-200 p-0.5 rounded-lg">
+                <button type="button" id="lgd-mode-direct" onclick="setLgdMode('direct')"
+                  class="px-3 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition">
+                  Direct Empirical LGD
+                </button>
+                <button type="button" id="lgd-mode-collateral" onclick="setLgdMode('collateral')"
+                  class="px-3 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">
+                  Collateral-Based LGD
+                </button>
+              </div>
+            </div>
+
+            <!-- Direct LGD Input -->
+            <div id="lgd-direct-panel">
+              <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Empirical LGD (%)</label>
+              <input type="number" id="calc-lgd-direct" value="45.00" min="0" max="100" step="0.5"
+                class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+            </div>
+
+            <!-- Collateral-Based LGD Panel -->
+            <div id="lgd-collateral-panel" class="hidden space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Collateral Fair Value (NPR)</label>
+                <input type="number" id="calc-collateral-fv" value="10000000" min="0" step="50000"
+                  class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+                <p class="text-xs text-slate-500 mt-1">
+                  NRB Mandatory 25% Haircut applied &rarr; Net Realizable Value (NRV):
+                  <strong id="calc-nrv-display" class="text-slate-800">NPR 7,500,000.00</strong>
+                </p>
+              </div>
+
+              <label class="flex items-start gap-2.5 p-2.5 bg-amber-50 border border-amber-200 rounded-lg cursor-pointer">
+                <input type="checkbox" id="calc-lgd-floor" class="mt-0.5 rounded border-amber-400 text-amber-600 focus:ring-amber-500">
+                <span class="text-xs text-amber-900">
+                  <strong>Apply NRB 45% Minimum LGD Floor</strong> (Mandatory with Board approval where empirical historical recovery data is insufficient).
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- NRB Prudential Provision Rate -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">NRB Prudential Provision Rate (Regulatory Backstop)</label>
+            <select id="calc-nrb-rate" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:ring-2 focus:ring-slate-900 outline-none">
+              <option value="0.01" selected>1% — Pass Loan (Up to 1 Month Overdue)</option>
+              <option value="0.05">5% — Watchlist Loan (&gt;1 to 3 Months Overdue)</option>
+              <option value="0.25">25% — Substandard Loan (&gt;3 to 6 Months Overdue)</option>
+              <option value="0.50">50% — Doubtful Loan (&gt;6 to 12 Months Overdue)</option>
+              <option value="1.00">100% — Loss Loan (&gt;12 Months Overdue)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Calculation Results -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Primary Summary Card -->
+          <div class="bg-[#0f172a] text-white rounded-xl shadow-md p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Final Required Provision</span>
+              <span id="res-backstop-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                Checking...
+              </span>
+            </div>
+
+            <div>
+              <div class="text-3xl font-extrabold tracking-tight" id="res-final-provision">NPR 0.00</div>
+              <p class="text-xs text-slate-400 mt-1">Higher of NFRS 9 ECL vs. NRB Prudential Provision</p>
+            </div>
+
+            <div class="bg-slate-800/80 rounded-lg p-3.5 border border-slate-700 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-400">Regulatory Reserve Adjustment</div>
+                <div class="text-xs text-slate-500">(Excess of NRB Backstop over NFRS 9 ECL)</div>
+              </div>
+              <div id="res-reg-adjustment" class="text-base font-bold text-amber-400">NPR 0.00</div>
+            </div>
+          </div>
+
+          <!-- Detailed Breakdown Cards -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Total EAD</div>
+              <div id="res-ead" class="text-lg font-bold text-slate-900 mt-1">NPR 0.00</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">On-BS + (Off-BS &times; CCF)</div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Effective LGD &amp; DF</div>
+              <div class="text-lg font-bold text-slate-900 mt-1">
+                <span id="res-lgd">0.00%</span>
+                <span class="text-xs font-normal text-slate-400 ml-1">/ DF: <span id="res-df">1.0000</span></span>
+              </div>
+              <div id="res-lgd-note" class="text-[11px] text-slate-400 mt-0.5">Direct Empirical LGD</div>
+            </div>
+            <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-emerald-700 uppercase">NFRS 9 ECL</div>
+              <div id="res-ecl" class="text-lg font-extrabold text-emerald-900 mt-1">NPR 0.00</div>
+              <div class="text-[11px] text-emerald-700/80 mt-0.5">PD &times; LGD &times; EAD &times; DF</div>
+            </div>
+            <div class="bg-blue-50 rounded-xl border border-blue-200 p-4 shadow-sm">
+              <div class="text-xs font-semibold text-blue-700 uppercase">NRB Prudential Prov.</div>
+              <div id="res-nrb-prov" class="text-lg font-extrabold text-blue-900 mt-1">NPR 0.00</div>
+              <div class="text-[11px] text-blue-700/80 mt-0.5">EAD &times; NRB Directive Rate</div>
+            </div>
+          </div>
+
+          <!-- Formula Reference Card -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm text-xs text-slate-600 space-y-1.5">
+            <div class="font-bold text-slate-800 uppercase tracking-wide mb-1">NRB Calculation Reference</div>
+            <div>&bull; <strong>ECL Formula:</strong> <code class="bg-slate-100 px-1.5 py-0.5 rounded">ECL = PD &times; LGD &times; EAD &times; DF</code></div>
+            <div>&bull; <strong>Discount Factor:</strong> <code class="bg-slate-100 px-1.5 py-0.5 rounded">DF = 1 / (1 + EIR)^t</code></div>
+            <div>&bull; <strong>Collateral NRV:</strong> <code class="bg-slate-100 px-1.5 py-0.5 rounded">Fair Value &times; (1 - 25%)</code></div>
+            <div>&bull; <strong>Backstop Rule:</strong> Maintain <code class="bg-slate-100 px-1.5 py-0.5 rounded">MAX(NFRS 9 ECL, NRB Provision)</code></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="no-print bg-white border-t border-slate-200 mt-12 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <span>Nepal NFRS 9 ECL Calculation &amp; Audit Compliance Tool — Standalone Edition</span>
+      <span>Data stored locally in browser (localStorage)</span>
+    </div>
+  </footer>
+
+  <!-- ==================== CUSTOM MODALS ==================== -->
+
+  <!-- Reset Confirmation Modal -->
+  <div id="modal-reset" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center gap-3 text-rose-600">
+        <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+        <h3 class="text-lg font-bold text-slate-900">Reset All Checklist Data?</h3>
+      </div>
+      <p class="text-sm text-slate-600">
+        This will clear all statuses, working paper references, remarks, metadata, and custom items, restoring the checklist to its default state. This action cannot be undone.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Cancel</button>
+        <button onclick="confirmResetAll()" class="px-4 py-2 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Custom Item Modal -->
+  <div id="modal-add-item" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl shadow-xl max-w-lg w-full p-6 space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Add Custom Checklist Item</h3>
+      <input type="hidden" id="custom-section-id">
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Item Code</label>
+          <input type="text" id="custom-code" placeholder="e.g., GOV-05"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">NRB Reference</label>
+          <input type="text" id="custom-ref" placeholder="e.g., Internal Policy / NRB Dir."
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Audit / Calculation Verification Statement</label>
+        <textarea id="custom-statement" rows="3" placeholder="Describe the specific control, calculation check, or audit procedure..."
+          class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeAddItemModal()" class="px-4 py-2 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">Cancel</button>
+        <button onclick="saveCustomItem()" class="px-4 py-2 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition">Add Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+    Action completed
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = 'nepal_nfrs9_ecl_checklist_v1';
+
+    // Default 9 Sections & 34 Comprehensive Nepal NFRS 9 ECL Items
+    const DEFAULT_SECTIONS = [
+      {
+        id: 'sec-1',
+        title: '1. Governance, Policy & Scope',
+        items: [
+          { id: 'GOV-01', ref: 'ECL Guide 2024 Sec 3', text: 'Verify that a comprehensive written NFRS 9 ECL Policy is formally approved by the Board of Directors, defining roles, responsibilities, and review cycles.' },
+          { id: 'GOV-02', ref: 'ECL Guide 2024 Sec 2', text: 'Confirm all in-scope financial instruments are covered: financial assets at Amortized Cost, FVOCI debt instruments, lease receivables, contract assets, loan commitments, and financial guarantee contracts.' },
+          { id: 'GOV-03', ref: 'ECL Guide 2024 Sec 5', text: 'Verify that credit portfolios are segmented into homogeneous risk pools (e.g., Corporate, SME, Retail, Housing, Agriculture, Microfinance) based on shared credit risk characteristics.' },
+          { id: 'GOV-04', ref: 'ECL Guide 2024 Sec 3.4', text: 'Confirm that independent model validation is performed periodically by the Risk Management Department or Internal Audit, separate from model developers.' }
+        ]
+      },
+      {
+        id: 'sec-2',
+        title: '2. Data Integrity & Preparation',
+        items: [
+          { id: 'DAT-01', ref: 'NFRS 9 / Audit Std', text: 'Reconcile the granular loan tape (Gross Carrying Amount, accrued interest, and off-balance-sheet commitments) to the General Ledger (GL) trial balance with zero unexplained variance.' },
+          { id: 'DAT-02', ref: 'ECL Guide 2024 Sec 7', text: 'Verify that at least five (5) years of historical default and delinquency migration data are utilized for PD modeling without undue smoothing or arbitrary exclusions.' },
+          { id: 'DAT-03', ref: 'Data Quality Check', text: 'Test accuracy and completeness of critical model fields: origination date, maturity date, days/months past due, Effective Interest Rate (EIR), and internal/external credit ratings.' },
+          { id: 'DAT-04', ref: 'ECL Guide 2024 Sec 8', text: 'Verify that collateral records are up-to-date, legally enforceable, properly lien-marked, and supported by valid independent valuation reports.' }
+        ]
+      },
+      {
+        id: 'sec-3',
+        title: '3. Three-Stage Classification & SICR (Amended 2082/83)',
+        items: [
+          { id: 'STG-01', ref: 'Notice 2/2082-83', text: 'Stage 1 (12-Month ECL): Confirm performing exposures not overdue or overdue up to 1 month (Pass loans) and low credit risk exposures (GoN/NRB guaranteed) are classified in Stage 1.' },
+          { id: 'STG-02', ref: 'Notice 2/2082-83', text: 'Stage 2 (Lifetime ECL): Verify exposures overdue >1 month up to 3 months, NRB Watchlist loans, non-NPL restructured/rescheduled loans, non-investment grade claims (BB+ or below), and qualitative SICR triggers are classified in Stage 2.' },
+          { id: 'STG-03', ref: 'Notice 2/2082-83', text: 'Stage 3 (Lifetime ECL): Confirm exposures overdue >3 months, NRB NPLs, borrowers unlikely to pay without collateral realization, distressed concessions, bankruptcy indicators, and POCI assets are classified in Stage 3.' },
+          { id: 'STG-04', ref: 'Notice 2/2082-83', text: 'Stage 3 Upgrade Probationary Period: Verify that cured Stage 3 accounts undergo a minimum 3-month probationary monitoring period (revised from 180 days) before upgrading to Stage 2 or Stage 1.' }
+        ]
+      },
+      {
+        id: 'sec-4',
+        title: '4. Probability of Default (PD) Modeling',
+        items: [
+          { id: 'PDM-01', ref: 'ECL Guide 2024 Sec 7', text: 'Verify Through-the-Cycle (TTC) historical PD estimation methodology (e.g., Markov transition matrix, roll-rate, or vintage analysis) is mathematically sound and reproducible.' },
+          { id: 'PDM-02', ref: 'ECL Guide 2024 Sec 7.3', text: 'Confirm TTC PDs are converted to Point-in-Time (PIT) PDs using statistically validated macroeconomic overlays (e.g., Nepal GDP growth, CPI inflation, interest rates, or remittance trends).' },
+          { id: 'PDM-03', ref: 'NFRS 9 B5.5.42', text: 'Verify that multiple forward-looking macroeconomic scenarios (Base, Upturn, Downturn) are incorporated with documented, non-biased probability weightings.' },
+          { id: 'PDM-04', ref: 'NFRS 9 / ECL Guide', text: 'Confirm 12-month PD is applied to Stage 1 exposures and cumulative Lifetime PD (aligned with remaining contractual/behavioral maturity) is applied to Stage 2 exposures, with 100% PD for Stage 3.' }
+        ]
+      },
+      {
+        id: 'sec-5',
+        title: '5. Loss Given Default (LGD) & Collateral Valuation',
+        items: [
+          { id: 'LGD-01', ref: 'ECL Guide 2024 Sec 8', text: 'Verify empirical workout LGD calculations discount historical post-default cash recoveries back to the date of default using the original Effective Interest Rate (EIR).' },
+          { id: 'LGD-02', ref: 'ECL Guide 2024 Sec 8.2', text: 'Confirm Collateral Net Realizable Value (NRV) is computed strictly as Current Fair Value minus the NRB-mandated 25% haircut.' },
+          { id: 'LGD-03', ref: 'ECL Guide 2024 Sec 8.1', text: 'Where historical recovery data is insufficient to compute empirical LGD, verify Board of Directors approval is obtained and the minimum 45% LGD floor is applied.' },
+          { id: 'LGD-04', ref: 'NFRS 9 B5.5.55', text: 'Confirm that direct recovery/disposal costs (legal, auction, valuation fees) and realistic time-to-realization delays are factored into LGD estimates.' }
+        ]
+      },
+      {
+        id: 'sec-6',
+        title: '6. Exposure at Default (EAD) & Off-Balance Sheet (CCF)',
+        items: [
+          { id: 'EAD-01', ref: 'ECL Guide 2024 Sec 9', text: 'Verify On-Balance Sheet EAD includes outstanding principal plus accrued interest receivable as of the reporting date.' },
+          { id: 'EAD-02', ref: 'ECL Guide 2024 Sec 9.2', text: 'Where empirical CCF data is unavailable, verify NRB-prescribed CCFs are applied: 0% Revocable, 10% Forward FX, 20% Short-term LC (<=6m) & Irrevocable (<=1yr), 40% Performance/Bid bonds.' },
+          { id: 'EAD-03', ref: 'ECL Guide 2024 Sec 9.2', text: 'Confirm 50% CCF is applied to Long-term irrevocable commitments (>1yr, incl. undrawn revolving WC/OD) and 100% CCF to Direct credit substitutes (financial guarantees) and other contingent liabilities.' },
+          { id: 'EAD-04', ref: 'NFRS 9 B5.5.39', text: 'Verify amortization schedules, contractual repayment terms, and behavioral prepayment/drawdown assumptions for revolving facilities are accurately modeled over the lifetime.' }
+        ]
+      },
+      {
+        id: 'sec-7',
+        title: '7. Individual Assessment & Discounting',
+        items: [
+          { id: 'IND-01', ref: 'ECL Guide 2024 Sec 6', text: 'Confirm individually significant Stage 3 exposures (e.g., large corporate/commercial loans above Board-defined materiality threshold) are assessed individually using Discounted Cash Flow (DCF).' },
+          { id: 'IND-02', ref: 'NFRS 9 B5.5.44', text: 'Verify expected cash shortfalls (contractual cash flows minus expected recoverable cash flows) are discounted using the asset\'s original Effective Interest Rate (EIR).' },
+          { id: 'IND-03', ref: 'ECL Guide 2024 Sec 6', text: 'Re-perform sample calculations of the collective ECL formula (ECL = PD × LGD × EAD × DF) to verify mathematical accuracy and absence of spreadsheet/engine formula errors.' }
+        ]
+      },
+      {
+        id: 'sec-8',
+        title: '8. Regulatory Backstop, Transitional Adjustments & Interest Recognition',
+        items: [
+          { id: 'REG-01', ref: 'ECL Guide 2024 Sec 14', text: 'Regulatory Backstop: Compare total NFRS 9 ECL against NRB Prudential Loan Loss Provision (1% Pass to 100% Loss) and verify the higher of the two is maintained.' },
+          { id: 'REG-02', ref: '1st Amend Sec 15.2', text: 'Capital Transitional Adjustments: Verify phased capital adequacy add-back schedule (85% -> 65% -> 50% -> 30% -> 15% -> 0% through FY 2085/86) is accurately computed and disclosed.' },
+          { id: 'REG-03', ref: 'Notice 1/2082-83', text: 'Interest Income Recognition (2025 Guidance Note): Verify FY 2081/82 & 2082/83 use coupon accrual (S1/S2) and cash basis (S3), transitioning in FY 2083/84 to EIR on Gross Carrying Amount (S1/S2) and EIR on Amortized Cost (S3).' },
+          { id: 'REG-04', ref: 'Notice 1/2082-83', text: 'Confirm quarterly interest income is tracked based on previous quarter-end stage classification with granular account-level audit logs maintained for NRB supervision.' }
+        ]
+      },
+      {
+        id: 'sec-9',
+        title: '9. Disclosures, Overlays & Final Sign-Off',
+        items: [
+          { id: 'DIS-01', ref: 'NFRS 7 / NRB Dir.', text: 'Verify NFRS 7 financial statement disclosures include Gross Carrying Amount & ECL allowance roll-forwards (Stage 1, 2, 3), staging criteria, and macroeconomic sensitivity analysis.' },
+          { id: 'DIS-02', ref: 'ECL Guide 2024 Sec 11', text: 'Confirm any Post-Model Adjustments (PMAs) or Management Overlays are supported by quantitative rationale, documented, and approved by the Audit Committee / Board.' },
+          { id: 'DIS-03', ref: 'Audit Working Paper', text: 'Confirm all exceptions are resolved or formally reported to Management/TCWG, and final ECL working papers are signed off by Preparer and Reviewer.' }
+        ]
+      }
+    ];
+
+    // Application State
+    let state = {
+      meta: {
+        institution: '',
+        portfolio: '',
+        fy: 'FY 2082/83',
+        date: new Date().toISOString().split('T')[0],
+        prepared: '',
+        reviewed: ''
+      },
+      sections: [],
+      collapsedSections: {}
+    };
+
+    let currentFilter = 'ALL';
+    let currentSearch = '';
+    let lgdMode = 'direct';
+
+    // ==================== INITIALIZATION ====================
+    function init() {
+      loadState();
+      bindMetadataInputs();
+      bindToolbarInputs();
+      bindCalculatorInputs();
+      renderChecklist();
+      updateKPIs();
+      calculateECL();
+    }
+
+    function buildInitialSections() {
+      return DEFAULT_SECTIONS.map(sec => ({
+        id: sec.id,
+        title: sec.title,
+        items: sec.items.map(item => ({
+          ...item,
+          status: 'Pending',
+          wpRef: '',
+          remarks: '',
+          isCustom: false
+        }))
+      }));
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.meta = { ...state.meta, ...(parsed.meta || {}) };
+          state.sections = Array.isArray(parsed.sections) && parsed.sections.length > 0
+            ? parsed.sections
+            : buildInitialSections();
+          state.collapsedSections = parsed.collapsedSections || {};
+        } else {
+          state.sections = buildInitialSections();
+        }
+      } catch (e) {
+        console.error('Failed to load state from localStorage:', e);
+        state.sections = buildInitialSections();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+      const checklistView = document.getElementById('view-checklist');
+      const calcView = document.getElementById('view-calculator');
+      const btnChecklist = document.getElementById('tab-btn-checklist');
+      const btnCalc = document.getElementById('tab-btn-calculator');
+
+      if (tab === 'checklist') {
+        checklistView.classList.remove('hidden');
+        calcView.classList.add('hidden');
+        btnChecklist.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm';
+        btnCalc.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white';
+      } else {
+        checklistView.classList.add('hidden');
+        calcView.classList.remove('hidden');
+        btnCalc.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm';
+        btnChecklist.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white';
+        calculateECL();
+      }
+    }
+
+    // ==================== METADATA & TOOLBAR BINDINGS ====================
+    function bindMetadataInputs() {
+      const fields = [
+        { id: 'meta-institution', key: 'institution' },
+        { id: 'meta-portfolio', key: 'portfolio' },
+        { id: 'meta-fy', key: 'fy' },
+        { id: 'meta-date', key: 'date' },
+        { id: 'meta-prepared', key: 'prepared' },
+        { id: 'meta-reviewed', key: 'reviewed' }
+      ];
+
+      fields.forEach(({ id, key }) => {
+        const el = document.getElementById(id);
+        el.value = state.meta[key] || '';
+        el.addEventListener('input', (e) => {
+          state.meta[key] = e.target.value;
+          saveState();
+        });
+      });
+    }
+
+    function bindToolbarInputs() {
+      const searchEl = document.getElementById('search-input');
+      searchEl.addEventListener('input', (e) => {
+        currentSearch = e.target.value.trim().toLowerCase();
+        renderChecklist();
+      });
+    }
+
+    function setStatusFilter(status) {
+      currentFilter = status;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === status;
+        btn.className = isActive
+          ? 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition'
+          : 'filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+      renderChecklist();
+    }
+
+    function expandAllSections() {
+      state.collapsedSections = {};
+      saveState();
+      renderChecklist();
+    }
+
+    function collapseAllSections() {
+      state.sections.forEach(s => { state.collapsedSections[s.id] = true; });
+      saveState();
+      renderChecklist();
+    }
+
+    function toggleSection(secId) {
+      state.collapsedSections[secId] = !state.collapsedSections[secId];
+      saveState();
+      renderChecklist();
+    }
+
+    // ==================== RENDER CHECKLIST ====================
+    function getStatusStyle(status) {
+      switch (status) {
+        case 'Complied': return 'bg-emerald-50 text-emerald-800 border-emerald-300';
+        case 'Exception': return 'bg-rose-50 text-rose-800 border-rose-300';
+        case 'N/A': return 'bg-slate-100 text-slate-700 border-slate-300';
+        default: return 'bg-amber-50 text-amber-800 border-amber-300';
+      }
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = '';
+
+      let totalVisibleItems = 0;
+
+      state.sections.forEach(sec => {
+        // Filter items
+        const filteredItems = sec.items.filter(item => {
+          const matchesStatus = currentFilter === 'ALL' || item.status === currentFilter;
+          const matchesSearch = !currentSearch ||
+            item.id.toLowerCase().includes(currentSearch) ||
+            item.ref.toLowerCase().includes(currentSearch) ||
+            item.text.toLowerCase().includes(currentSearch) ||
+            (item.remarks && item.remarks.toLowerCase().includes(currentSearch));
+          return matchesStatus && matchesSearch;
+        });
+
+        // Hide section if filtering and no items match
+        if ((currentFilter !== 'ALL' || currentSearch) && filteredItems.length === 0) {
+          return;
+        }
+
+        totalVisibleItems += filteredItems.length;
+        const isCollapsed = !!state.collapsedSections[sec.id] && !currentSearch;
+
+        // Section completion count
+        const secTotal = sec.items.length;
+        const secDone = sec.items.filter(i => i.status === 'Complied' || i.status === 'N/A').length;
+
+        const sectionEl = document.createElement('section');
+        sectionEl.className = `bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden ${isCollapsed ? 'collapsed' : ''}`;
+
+        sectionEl.innerHTML = `
+          <div onclick="toggleSection('${sec.id}')"
+            class="cursor-pointer bg-slate-50 hover:bg-slate-100/80 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between gap-3 select-none transition">
+            <div class="flex items-center gap-2.5">
+              <svg class="chevron-icon w-4 h-4 text-slate-500 shrink-0 no-print" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHTML(sec.title)}</h3>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${secDone === secTotal && secTotal > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+                ${secDone} / ${secTotal}
+              </span>
+            </div>
+          </div>
+          <div class="section-body divide-y divide-slate-100 ${isCollapsed ? 'hidden' : ''}">
+            ${filteredItems.map(item => renderItemRow(sec.id, item)).join('')}
+            <div class="no-print px-5 py-3 bg-slate-50/50 flex justify-end">
+              <button onclick="openAddItemModal('${sec.id}')"
+                class="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/70 transition">
+                <span>+ Add Custom Item</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(sectionEl);
+      });
+
+      if (totalVisibleItems === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-200 p-10 text-center text-slate-500">
+            <p class="text-sm font-semibold">No checklist items match your current filter or search.</p>
+            <button onclick="setStatusFilter('ALL'); document.getElementById('search-input').value=''; currentSearch=''; renderChecklist();"
+              class="mt-3 px-4 py-2 text-xs font-semibold bg-slate-900 text-white rounded-lg">Clear Filters</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderItemRow(secId, item) {
+      const statusStyle = getStatusStyle(item.status);
+      return `
+        <div class="p-4 sm:px-5 hover:bg-slate-50/60 transition print-break-inside-avoid">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-4">
+            <!-- Left: Code, Badge & Verification Text -->
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold font-mono px-2 py-0.5 rounded bg-slate-900 text-white">${escapeHTML(item.id)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">${escapeHTML(item.ref)}</span>
+                ${item.isCustom ? `
+                  <button onclick="deleteCustomItem('${secId}', '${item.id}')" title="Delete custom item"
+                    class="no-print text-[11px] font-semibold text-rose-600 hover:text-rose-800 ml-auto lg:ml-1">Remove</button>
+                ` : ''}
+              </div>
+              <p class="text-sm text-slate-800 leading-relaxed">${escapeHTML(item.text)}</p>
+            </div>
+
+            <!-- Right: Status, WP Ref & Remarks -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 lg:w-[460px] shrink-0">
+              <div class="sm:col-span-4">
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Status</label>
+                <select onchange="updateItem('${secId}', '${item.id}', 'status', this.value)"
+                  class="status-badge-print w-full px-2.5 py-1.5 text-xs font-bold border rounded-lg outline-none cursor-pointer ${statusStyle}">
+                  <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                  <option value="Complied" ${item.status === 'Complied' ? 'selected' : ''}>Complied</option>
+                  <option value="Exception" ${item.status === 'Exception' ? 'selected' : ''}>Exception</option>
+                  <option value="N/A" ${item.status === 'N/A' ? 'selected' : ''}>N/A</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">WP Ref</label>
+                <input type="text" value="${escapeHTML(item.wpRef)}" placeholder="e.g., WP-A1"
+                  oninput="updateItem('${secId}', '${item.id}', 'wpRef', this.value)"
+                  class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+              </div>
+              <div class="sm:col-span-5">
+                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Remarks / Findings</label>
+                <input type="text" value="${escapeHTML(item.remarks)}" placeholder="Add audit notes..."
+                  oninput="updateItem('${secId}', '${item.id}', 'remarks', this.value)"
+                  class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateItem(secId, itemId, field, value) {
+      const sec = state.sections.find(s => s.id === secId);
+      if (!sec) return;
+      const item = sec.items.find(i => i.id === itemId);
+      if (!item) return;
+
+      item[field] = value;
+      saveState();
+
+      if (field === 'status') {
+        updateKPIs();
+        renderChecklist();
+      }
+    }
+
+    function updateKPIs() {
+      let total = 0, complied = 0, exception = 0, na = 0, pending = 0;
+
+      state.sections.forEach(sec => {
+        sec.items.forEach(item => {
+          total++;
+          if (item.status === 'Complied') complied++;
+          else if (item.status === 'Exception') exception++;
+          else if (item.status === 'N/A') na++;
+          else pending++;
+        });
+      });
+
+      const completed = complied + na;
+      const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-complied').textContent = complied;
+      document.getElementById('kpi-exception').textContent = exception;
+      document.getElementById('kpi-na').textContent = na;
+      document.getElementById('kpi-pending').textContent = pending;
+      document.getElementById('kpi-progress-text').textContent = `${pct}%`;
+      document.getElementById('kpi-progress-bar').style.width = `${pct}%`;
+    }
+
+    // ==================== CUSTOM ITEM MODAL ====================
+    function openAddItemModal(secId) {
+      document.getElementById('custom-section-id').value = secId;
+      document.getElementById('custom-code').value = '';
+      document.getElementById('custom-ref').value = '';
+      document.getElementById('custom-statement').value = '';
+      const modal = document.getElementById('modal-add-item');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddItemModal() {
+      const modal = document.getElementById('modal-add-item');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveCustomItem() {
+      const secId = document.getElementById('custom-section-id').value;
+      const code = document.getElementById('custom-code').value.trim() || `CUST-${Math.floor(10 + Math.random() * 89)}`;
+      const ref = document.getElementById('custom-ref').value.trim() || 'Custom Procedure';
+      const text = document.getElementById('custom-statement').value.trim();
+
+      if (!text) {
+        showToast('Please enter a verification statement.');
+        return;
+      }
+
+      const sec = state.sections.find(s => s.id === secId);
+      if (sec) {
+        sec.items.push({
+          id: code,
+          ref,
+          text,
+          status: 'Pending',
+          wpRef: '',
+          remarks: '',
+          isCustom: true
+        });
+        saveState();
+        updateKPIs();
+        renderChecklist();
+        closeAddItemModal();
+        showToast(`Added custom item ${code}`);
+      }
+    }
+
+    function deleteCustomItem(secId, itemId) {
+      const sec = state.sections.find(s => s.id === secId);
+      if (!sec) return;
+      sec.items = sec.items.filter(i => i.id !== itemId);
+      saveState();
+      updateKPIs();
+      renderChecklist();
+      showToast(`Removed item ${itemId}`);
+    }
+
+    // ==================== RESET MODAL ====================
+    function openResetModal() {
+      const modal = document.getElementById('modal-reset');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('modal-reset');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmResetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        meta: {
+          institution: '',
+          portfolio: '',
+          fy: 'FY 2082/83',
+          date: new Date().toISOString().split('T')[0],
+          prepared: '',
+          reviewed: ''
+        },
+        sections: buildInitialSections(),
+        collapsedSections: {}
+      };
+      saveState();
+      bindMetadataInputs();
+      updateKPIs();
+      renderChecklist();
+      closeResetModal();
+      showToast('All checklist data reset to default.');
+    }
+
+    // ==================== EXPORT CSV & JSON ====================
+    function exportCSV() {
+      const rows = [
+        ['Nepal NFRS 9 ECL Calculation & Audit Compliance Checklist'],
+        ['Institution', state.meta.institution, 'Portfolio', state.meta.portfolio],
+        ['Fiscal Year', state.meta.fy, 'Reporting Date', state.meta.date],
+        ['Prepared By', state.meta.prepared, 'Reviewed By', state.meta.reviewed],
+        [],
+        ['Section', 'Item Code', 'NRB Reference', 'Verification Statement', 'Status', 'WP Ref', 'Remarks / Findings']
+      ];
+
+      state.sections.forEach(sec => {
+        sec.items.forEach(item => {
+          rows.push([
+            sec.title,
+            item.id,
+            item.ref,
+            item.text,
+            item.status,
+            item.wpRef,
+            item.remarks
+          ]);
+        });
+      });
+
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadFile(csvContent, `Nepal_NFRS9_ECL_Checklist_${state.meta.fy.replace(/\//g, '-')}.csv`, 'text/csv;charset=utf-8;');
+      showToast('Exported checklist as CSV.');
+    }
+
+    function exportJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        framework: 'NRB NFRS 9 ECL Guidelines 2024 & First Amendment (2082/83)',
+        metadata: state.meta,
+        sections: state.sections
+      };
+      downloadFile(JSON.stringify(payload, null, 2), `Nepal_NFRS9_ECL_Checklist_${state.meta.fy.replace(/\//g, '-')}.json`, 'application/json');
+      showToast('Exported checklist as JSON.');
+    }
+
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ==================== TAB 2: ECL & NRB BACKSTOP CALCULATOR ====================
+    function bindCalculatorInputs() {
+      const ids = [
+        'calc-on-bs', 'calc-off-bs', 'calc-ccf', 'calc-stage',
+        'calc-pd', 'calc-eir', 'calc-years', 'calc-lgd-direct',
+        'calc-collateral-fv', 'calc-lgd-floor', 'calc-nrb-rate'
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', calculateECL);
+        el.addEventListener('change', calculateECL);
+      });
+    }
+
+    function setLgdMode(mode) {
+      lgdMode = mode;
+      const btnDirect = document.getElementById('lgd-mode-direct');
+      const btnCollat = document.getElementById('lgd-mode-collateral');
+      const panelDirect = document.getElementById('lgd-direct-panel');
+      const panelCollat = document.getElementById('lgd-collateral-panel');
+
+      if (mode === 'direct') {
+        btnDirect.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition';
+        btnCollat.className = 'px-3 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition';
+        panelDirect.classList.remove('hidden');
+        panelCollat.classList.add('hidden');
+      } else {
+        btnCollat.className = 'px-3 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition';
+        btnDirect.className = 'px-3 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition';
+        panelCollat.classList.remove('hidden');
+        panelDirect.classList.add('hidden');
+      }
+      calculateECL();
+    }
+
+    function calculateECL() {
+      const onBS = parseFloat(document.getElementById('calc-on-bs').value) || 0;
+      const offBS = parseFloat(document.getElementById('calc-off-bs').value) || 0;
+      const ccf = parseFloat(document.getElementById('calc-ccf').value) || 0;
+      const pdPct = parseFloat(document.getElementById('calc-pd').value) || 0;
+      const eirPct = parseFloat(document.getElementById('calc-eir').value) || 0;
+      const years = parseFloat(document.getElementById('calc-years').value) || 0;
+      const nrbRate = parseFloat(document.getElementById('calc-nrb-rate').value) || 0;
+
+      // 1. Exposure at Default (EAD)
+      const ead = onBS + (offBS * ccf);
+
+      // 2. Effective LGD
+      let lgd = 0;
+      let lgdNote = '';
+      if (lgdMode === 'direct') {
+        lgd = Math.min(100, Math.max(0, parseFloat(document.getElementById('calc-lgd-direct').value) || 0)) / 100;
+        lgdNote = 'Direct Empirical LGD';
+      } else {
+        const fv = parseFloat(document.getElementById('calc-collateral-fv').value) || 0;
+        const nrv = fv * 0.75; // Mandatory NRB 25% haircut
+        document.getElementById('calc-nrv-display').textContent = formatNPR(nrv);
+
+        let rawLgd = ead > 0 ? Math.max(0, 1 - (nrv / ead)) : 0;
+        const applyFloor = document.getElementById('calc-lgd-floor').checked;
+
+        if (applyFloor && rawLgd < 0.45) {
+          lgd = 0.45;
+          lgdNote = '45% NRB LGD Floor Applied';
+        } else {
+          lgd = rawLgd;
+          lgdNote = 'Collateral-Based (25% Haircut)';
+        }
+      }
+
+      // 3. Discount Factor (DF)
+      const eir = eirPct / 100;
+      const df = Math.pow(1 + eir, -years);
+
+      // 4. NFRS 9 ECL
+      const pd = Math.min(100, Math.max(0, pdPct)) / 100;
+      const ecl = pd * lgd * ead * df;
+
+      // 5. NRB Prudential Provision & Regulatory Backstop
+      const nrbProv = ead * nrbRate;
+      const finalProv = Math.max(ecl, nrbProv);
+      const regAdjustment = Math.max(0, nrbProv - ecl);
+      const backstopTriggered = nrbProv > ecl;
+
+      // Update UI Outputs
+      document.getElementById('res-ead').textContent = formatNPR(ead);
+      document.getElementById('res-lgd').textContent = `${(lgd * 100).toFixed(2)}%`;
+      document.getElementById('res-df').textContent = df.toFixed(4);
+      document.getElementById('res-lgd-note').textContent = lgdNote;
+      document.getElementById('res-ecl').textContent = formatNPR(ecl);
+      document.getElementById('res-nrb-prov').textContent = formatNPR(nrbProv);
+      document.getElementById('res-final-provision').textContent = formatNPR(finalProv);
+      document.getElementById('res-reg-adjustment').textContent = formatNPR(regAdjustment);
+
+      const badge = document.getElementById('res-backstop-badge');
+      if (backstopTriggered) {
+        badge.textContent = 'NRB Backstop Triggered';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else {
+        badge.textContent = 'NFRS 9 ECL Governs';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      }
+    }
+
+    // ==================== UTILITIES ====================
+    function formatNPR(amount) {
+      return 'NPR ' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    // Boot app on load
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
