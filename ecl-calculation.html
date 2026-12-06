@@ -290,6 +290,12 @@
           </div>
 
           <!-- Exposure Inputs -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Loan / Facility / Item Name</label>
+            <input type="text" id="calc-item-name" placeholder="e.g., Working Capital Loan - ABC Traders (auto-named if blank)"
+              class="w-full px-3 py-2 text-sm font-medium border border-slate-300 rounded-lg focus:ring-2 focus:ring-slate-900 outline-none">
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">On-Balance Sheet Exposure (NPR)</label>
@@ -400,6 +406,21 @@
               <option value="1.00">100% — Loss Loan (&gt;12 Months Overdue)</option>
             </select>
           </div>
+
+          <!-- Add Next Item Actions -->
+          <div class="no-print pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <span id="calc-edit-hint" class="text-xs text-slate-500">Save current calculation to the schedule below and add another item.</span>
+            <div class="flex items-center gap-2 ml-auto">
+              <button type="button" id="btn-cancel-edit" onclick="cancelEditCalcItem()"
+                class="hidden px-3.5 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition">
+                Cancel Edit
+              </button>
+              <button type="button" id="btn-add-next-item" onclick="saveCurrentCalcItem()"
+                class="px-4 py-2.5 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                <span>+ Add Next Item</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- Right Column: Live Calculation Results -->
@@ -465,6 +486,74 @@
         </div>
 
       </div>
+
+      <!-- Saved ECL Items Schedule & Portfolio Totals -->
+      <section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base font-bold text-slate-900">Saved ECL Items Schedule</h2>
+              <span id="calc-items-count" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800">0 items</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">All added loan/facility calculations and combined portfolio row totals.</p>
+          </div>
+
+          <div class="no-print flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportCalcCSV()"
+              class="px-3 py-1.5 text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg transition">
+              Export Schedule CSV
+            </button>
+            <button type="button" onclick="clearAllCalcItems()"
+              class="px-3 py-1.5 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg transition">
+              Clear Schedule
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-100/80 text-slate-600 uppercase border-b border-slate-200">
+                <th class="px-3 py-3 font-bold">#</th>
+                <th class="px-3 py-3 font-bold">Item / Facility</th>
+                <th class="px-3 py-3 font-bold">Stage</th>
+                <th class="px-3 py-3 font-bold text-right">On-BS (NPR)</th>
+                <th class="px-3 py-3 font-bold text-right">Off-BS (NPR)</th>
+                <th class="px-3 py-3 font-bold text-right">Total EAD</th>
+                <th class="px-3 py-3 font-bold text-right">PD</th>
+                <th class="px-3 py-3 font-bold text-right">LGD</th>
+                <th class="px-3 py-3 font-bold text-right">NFRS 9 ECL</th>
+                <th class="px-3 py-3 font-bold text-right">NRB Prov.</th>
+                <th class="px-3 py-3 font-bold text-right">Final Provision</th>
+                <th class="px-3 py-3 font-bold text-right">Reg. Adj.</th>
+                <th class="no-print px-3 py-3 font-bold text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="calc-schedule-body" class="divide-y divide-slate-100">
+              <tr>
+                <td colspan="13" class="px-4 py-8 text-center text-slate-400">
+                  No items saved yet. Enter parameters above and click <strong>+ Add Next Item</strong> to add your first item.
+                </td>
+              </tr>
+            </tbody>
+            <tfoot id="calc-schedule-foot" class="hidden bg-[#0f172a] text-white font-bold border-t-2 border-slate-300">
+              <tr>
+                <td class="px-3 py-3.5" colspan="3">ROW TOTAL (<span id="tot-count">0</span> Items)</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-on-bs">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-off-bs">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono" id="tot-ead">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right text-slate-400">&mdash;</td>
+                <td class="px-3 py-3.5 text-right text-slate-400">&mdash;</td>
+                <td class="px-3 py-3.5 text-right font-mono text-emerald-300" id="tot-ecl">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono text-sky-300" id="tot-nrb-prov">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono text-white" id="tot-final">NPR 0.00</td>
+                <td class="px-3 py-3.5 text-right font-mono text-amber-300" id="tot-reg-adj">NPR 0.00</td>
+                <td class="no-print px-3 py-3.5"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -534,6 +623,7 @@
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     const STORAGE_KEY = 'nepal_nfrs9_ecl_checklist_v1';
+    const CALC_ITEMS_STORAGE_KEY = 'nepal_nfrs9_ecl_calc_items_v1';
 
     // Default 9 Sections & 34 Comprehensive Nepal NFRS 9 ECL Items
     const DEFAULT_SECTIONS = [
@@ -644,16 +734,20 @@
     let currentFilter = 'ALL';
     let currentSearch = '';
     let lgdMode = 'direct';
+    let calcItems = [];
+    let editingCalcIndex = -1;
 
     // ==================== INITIALIZATION ====================
     function init() {
       loadState();
+      loadCalcItems();
       bindMetadataInputs();
       bindToolbarInputs();
       bindCalculatorInputs();
       renderChecklist();
       updateKPIs();
       calculateECL();
+      renderCalcSchedule();
     }
 
     function buildInitialSections() {
@@ -1194,11 +1288,289 @@
         badge.textContent = 'NFRS 9 ECL Governs';
         badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
       }
+
+      return {
+        onBS,
+        offBS,
+        ccf,
+        stage: document.getElementById('calc-stage').value,
+        pdPct,
+        eirPct,
+        years,
+        lgdMode,
+        lgdDirect: parseFloat(document.getElementById('calc-lgd-direct').value) || 0,
+        collateralFv: parseFloat(document.getElementById('calc-collateral-fv').value) || 0,
+        applyFloor: document.getElementById('calc-lgd-floor').checked,
+        nrbRate,
+        ead,
+        lgdPct: lgd * 100,
+        df,
+        ecl,
+        nrbProv,
+        finalProv,
+        regAdjustment,
+        backstopTriggered
+      };
+    }
+
+    // ==================== MULTI-ITEM ECL SCHEDULE ====================
+    function loadCalcItems() {
+      try {
+        const saved = localStorage.getItem(CALC_ITEMS_STORAGE_KEY);
+        calcItems = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(calcItems)) calcItems = [];
+      } catch (e) {
+        calcItems = [];
+      }
+    }
+
+    function saveCalcItems() {
+      try {
+        localStorage.setItem(CALC_ITEMS_STORAGE_KEY, JSON.stringify(calcItems));
+      } catch (e) {
+        console.error('Failed to save ECL schedule items:', e);
+      }
+    }
+
+    function saveCurrentCalcItem() {
+      const result = calculateECL();
+      const nameInput = document.getElementById('calc-item-name');
+      const rawName = nameInput.value.trim();
+
+      if (editingCalcIndex >= 0 && editingCalcIndex < calcItems.length) {
+        const itemName = rawName || calcItems[editingCalcIndex].name;
+        calcItems[editingCalcIndex] = { name: itemName, ...result };
+        showToast(`Updated "${itemName}" in schedule.`);
+        editingCalcIndex = -1;
+        updateCalcEditUI();
+      } else {
+        const itemName = rawName || `Item #${calcItems.length + 1}`;
+        calcItems.push({ name: itemName, ...result });
+        showToast(`Added "${itemName}" to schedule.`);
+      }
+
+      nameInput.value = '';
+      saveCalcItems();
+      renderCalcSchedule();
+      nameInput.focus();
+    }
+
+    function editCalcItem(index) {
+      const item = calcItems[index];
+      if (!item) return;
+
+      editingCalcIndex = index;
+      document.getElementById('calc-item-name').value = item.name || '';
+      document.getElementById('calc-on-bs').value = item.onBS;
+      document.getElementById('calc-off-bs').value = item.offBS;
+      document.getElementById('calc-ccf').value = String(item.ccf);
+      document.getElementById('calc-stage').value = item.stage;
+      document.getElementById('calc-pd').value = item.pdPct;
+      document.getElementById('calc-eir').value = item.eirPct;
+      document.getElementById('calc-years').value = item.years;
+      document.getElementById('calc-lgd-direct').value = item.lgdDirect;
+      document.getElementById('calc-collateral-fv').value = item.collateralFv;
+      document.getElementById('calc-lgd-floor').checked = !!item.applyFloor;
+      document.getElementById('calc-nrb-rate').value = String(item.nrbRate);
+
+      setLgdMode(item.lgdMode === 'collateral' ? 'collateral' : 'direct');
+      updateCalcEditUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Editing "${item.name}". Modify fields and click Update Item.`);
+    }
+
+    function cancelEditCalcItem() {
+      editingCalcIndex = -1;
+      document.getElementById('calc-item-name').value = '';
+      updateCalcEditUI();
+    }
+
+    function updateCalcEditUI() {
+      const btn = document.getElementById('btn-add-next-item');
+      const cancelBtn = document.getElementById('btn-cancel-edit');
+      const hint = document.getElementById('calc-edit-hint');
+      if (editingCalcIndex >= 0) {
+        btn.innerHTML = '<span>Update Item</span>';
+        cancelBtn.classList.remove('hidden');
+        hint.textContent = `Editing Item #${editingCalcIndex + 1}. Save changes or cancel.`;
+      } else {
+        btn.innerHTML = '<span>+ Add Next Item</span>';
+        cancelBtn.classList.add('hidden');
+        hint.textContent = 'Save current calculation to the schedule below and add another item.';
+      }
+    }
+
+    function deleteCalcItem(index) {
+      const removed = calcItems.splice(index, 1)[0];
+      if (editingCalcIndex === index) {
+        cancelEditCalcItem();
+      } else if (editingCalcIndex > index) {
+        editingCalcIndex -= 1;
+        updateCalcEditUI();
+      }
+      saveCalcItems();
+      renderCalcSchedule();
+      if (removed) showToast(`Removed "${removed.name}".`);
+    }
+
+    function clearAllCalcItems() {
+      if (calcItems.length === 0) {
+        showToast('Schedule is already empty.');
+        return;
+      }
+      calcItems = [];
+      cancelEditCalcItem();
+      saveCalcItems();
+      renderCalcSchedule();
+      showToast('Cleared saved ECL schedule.');
+    }
+
+    function renderCalcSchedule() {
+      const tbody = document.getElementById('calc-schedule-body');
+      const tfoot = document.getElementById('calc-schedule-foot');
+      const countBadge = document.getElementById('calc-items-count');
+
+      countBadge.textContent = `${calcItems.length} ${calcItems.length === 1 ? 'item' : 'items'}`;
+
+      if (calcItems.length === 0) {
+        tfoot.classList.add('hidden');
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="13" class="px-4 py-8 text-center text-slate-400">
+              No items saved yet. Enter parameters above and click <strong>+ Add Next Item</strong> to add your first item.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let totOnBS = 0;
+      let totOffBS = 0;
+      let totEad = 0;
+      let totEcl = 0;
+      let totNrbProv = 0;
+      let totFinal = 0;
+      let totRegAdj = 0;
+
+      tbody.innerHTML = calcItems.map((item, idx) => {
+        totOnBS += item.onBS;
+        totOffBS += item.offBS;
+        totEad += item.ead;
+        totEcl += item.ecl;
+        totNrbProv += item.nrbProv;
+        totFinal += item.finalProv;
+        totRegAdj += item.regAdjustment;
+
+        return `
+          <tr class="hover:bg-slate-50 transition ${editingCalcIndex === idx ? 'bg-amber-50/70' : ''}">
+            <td class="px-3 py-3 font-mono font-bold text-slate-500">${idx + 1}</td>
+            <td class="px-3 py-3 font-semibold text-slate-900">
+              <div>${escapeHTML(item.name)}</div>
+              <div class="text-[11px] font-normal text-slate-400">
+                ${item.backstopTriggered ? 'NRB Backstop Governs' : 'NFRS 9 ECL Governs'}
+              </div>
+            </td>
+            <td class="px-3 py-3">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHTML(item.stage)}</span>
+            </td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(item.onBS)}</td>
+            <td class="px-3 py-3 text-right font-mono">${formatAmount(item.offBS)}</td>
+            <td class="px-3 py-3 text-right font-mono font-semibold text-slate-900">${formatAmount(item.ead)}</td>
+            <td class="px-3 py-3 text-right font-mono">${item.pdPct.toFixed(2)}%</td>
+            <td class="px-3 py-3 text-right font-mono">${item.lgdPct.toFixed(2)}%</td>
+            <td class="px-3 py-3 text-right font-mono font-semibold text-emerald-700">${formatAmount(item.ecl)}</td>
+            <td class="px-3 py-3 text-right font-mono font-semibold text-blue-700">${formatAmount(item.nrbProv)}</td>
+            <td class="px-3 py-3 text-right font-mono font-extrabold text-slate-900">${formatAmount(item.finalProv)}</td>
+            <td class="px-3 py-3 text-right font-mono font-semibold text-amber-700">${formatAmount(item.regAdjustment)}</td>
+            <td class="no-print px-3 py-3 text-center whitespace-nowrap">
+              <button type="button" onclick="editCalcItem(${idx})" class="text-blue-600 hover:text-blue-800 font-semibold mr-2">Edit</button>
+              <button type="button" onclick="deleteCalcItem(${idx})" class="text-rose-600 hover:text-rose-800 font-semibold">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('tot-count').textContent = calcItems.length;
+      document.getElementById('tot-on-bs').textContent = formatNPR(totOnBS);
+      document.getElementById('tot-off-bs').textContent = formatNPR(totOffBS);
+      document.getElementById('tot-ead').textContent = formatNPR(totEad);
+      document.getElementById('tot-ecl').textContent = formatNPR(totEcl);
+      document.getElementById('tot-nrb-prov').textContent = formatNPR(totNrbProv);
+      document.getElementById('tot-final').textContent = formatNPR(totFinal);
+      document.getElementById('tot-reg-adj').textContent = formatNPR(totRegAdj);
+      tfoot.classList.remove('hidden');
+    }
+
+    function exportCalcCSV() {
+      if (calcItems.length === 0) {
+        showToast('Add at least one item before exporting.');
+        return;
+      }
+      const rows = [
+        ['Nepal NFRS 9 ECL Schedule & NRB Backstop Summary'],
+        ['#', 'Item / Facility', 'Stage', 'On-BS (NPR)', 'Off-BS (NPR)', 'CCF', 'Total EAD (NPR)', 'PD (%)', 'LGD (%)', 'DF', 'NFRS 9 ECL (NPR)', 'NRB Rate', 'NRB Provision (NPR)', 'Final Required Provision (NPR)', 'Regulatory Reserve Adj. (NPR)']
+      ];
+
+      let totOnBS = 0, totOffBS = 0, totEad = 0, totEcl = 0, totNrb = 0, totFinal = 0, totReg = 0;
+
+      calcItems.forEach((item, idx) => {
+        totOnBS += item.onBS;
+        totOffBS += item.offBS;
+        totEad += item.ead;
+        totEcl += item.ecl;
+        totNrb += item.nrbProv;
+        totFinal += item.finalProv;
+        totReg += item.regAdjustment;
+
+        rows.push([
+          idx + 1,
+          item.name,
+          item.stage,
+          item.onBS.toFixed(2),
+          item.offBS.toFixed(2),
+          (item.ccf * 100).toFixed(0) + '%',
+          item.ead.toFixed(2),
+          item.pdPct.toFixed(2),
+          item.lgdPct.toFixed(2),
+          item.df.toFixed(4),
+          item.ecl.toFixed(2),
+          (item.nrbRate * 100).toFixed(0) + '%',
+          item.nrbProv.toFixed(2),
+          item.finalProv.toFixed(2),
+          item.regAdjustment.toFixed(2)
+        ]);
+      });
+
+      rows.push([
+        'TOTAL',
+        `${calcItems.length} Items`,
+        '',
+        totOnBS.toFixed(2),
+        totOffBS.toFixed(2),
+        '',
+        totEad.toFixed(2),
+        '',
+        '',
+        '',
+        totEcl.toFixed(2),
+        '',
+        totNrb.toFixed(2),
+        totFinal.toFixed(2),
+        totReg.toFixed(2)
+      ]);
+
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      downloadFile(csvContent, 'Nepal_NFRS9_ECL_Schedule.csv', 'text/csv;charset=utf-8;');
+      showToast('Exported ECL schedule as CSV.');
     }
 
     // ==================== UTILITIES ====================
+    function formatAmount(amount) {
+      return amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     function formatNPR(amount) {
-      return 'NPR ' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return 'NPR ' + formatAmount(amount);
     }
 
     function escapeHTML(str) {
