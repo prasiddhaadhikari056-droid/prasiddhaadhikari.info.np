@@ -110,13 +110,13 @@
 
         <!-- Navigation Tabs -->
         <nav class="no-print flex bg-slate-800/80 p-1 rounded-xl border border-slate-700 self-start md:self-center">
-          <button id="tab-btn-checklist" onclick="switchTab('checklist')"
-            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
-            ECL Compliance Checklist
-          </button>
           <button id="tab-btn-calculator" onclick="switchTab('calculator')"
-            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
             Quick ECL &amp; NRB Backstop Calculator
+          </button>
+          <button id="tab-btn-checklist" onclick="switchTab('checklist')"
+            class="px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white">
+            ECL Compliance Checklist
           </button>
         </nav>
       </div>
@@ -129,7 +129,7 @@
     <!-- ============================================================ -->
     <!-- TAB 1: ECL COMPLIANCE CHECKLIST                              -->
     <!-- ============================================================ -->
-    <div id="view-checklist" class="space-y-6">
+    <div id="view-checklist" class="hidden space-y-6">
 
       <!-- 1. Engagement / Audit Metadata Card -->
       <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
@@ -279,7 +279,7 @@
     <!-- ============================================================ -->
     <!-- TAB 2: QUICK ECL & NRB BACKSTOP CALCULATOR                   -->
     <!-- ============================================================ -->
-    <div id="view-calculator" class="hidden space-y-6">
+    <div id="view-calculator" class="space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- Left Column: Calculator Inputs -->
